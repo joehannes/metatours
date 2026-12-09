@@ -36,6 +36,49 @@
  *   `wrangler deploy --var`, so they cost nothing at build time and are absent
  *   rather than wrong on a deploy that did not set them.
  */
+import { normalizeBlogAutomationConfig } from '../../shared/blogAutomation';
+
+// Error text can carry a provider's key; shorten anything that looks like one.
+const mask = (value: unknown): string =>
+  String(value ?? '')
+    .replace(/\b(sk|pk|rk)-[A-Za-z0-9_\-]{6,}/gi, '$1-…')
+    .replace(/[A-Za-z0-9_\-]{32,}/g, '…')
+    .slice(0, 240);
+
+/**
+ * Whether the article robot is alive: its schedule, its last run and how the
+ * guest-review article queue stands. Counts and timestamps only.
+ */
+const automationStatus = async (kv: any) => {
+  if (!kv || typeof kv.get !== 'function') return null;
+  try {
+    const raw = await kv.get('blog-automation');
+    const queueRaw = await kv.get('review-article-queue');
+    const saved = raw ? JSON.parse(raw) : null;
+    const config: any = normalizeBlogAutomationConfig(saved);
+    const jobs: any[] = queueRaw ? JSON.parse(queueRaw)?.jobs ?? [] : [];
+    const count = (status: string) => jobs.filter((job) => job?.status === status).length;
+    return {
+      saved: Boolean(saved),
+      enabled: config.enabled,
+      intervalHours: config?.intervalHours ?? 24,
+      publishHour: config?.publishHour ?? 8,
+      autoPublish: config?.autoPublish !== false,
+      lastStatus: config?.lastStatus ?? 'idle',
+      lastRunStartedAt: config?.lastRunStartedAt || null,
+      lastRunAt: config?.lastRunAt || null,
+      lastProvider: config?.lastProvider || null,
+      lastModel: config?.lastModel || null,
+      lastError: config?.lastError ? mask(config.lastError) : null,
+      failedAttempts: config?.failedAttempts ?? 0,
+      runCount: config?.runCount ?? 0,
+      guestArticles: { waiting: count('waiting'), done: count('done'), failed: count('failed') },
+    };
+  } catch (error) {
+    return { error: mask(error instanceof Error ? error.message : error) };
+  }
+};
+
 const text = (v: unknown, fallback: string): string =>
   typeof v === 'string' && v.trim() ? v.trim() : fallback;
 
@@ -71,6 +114,7 @@ export async function onRequest(context: { request: Request; env: Record<string,
         // Set means this deployment redirects every other hostname to that
         // one — the setting that would make a second site look like the first.
         canonicalHost: typeof env.CANONICAL_HOST === 'string' ? env.CANONICAL_HOST : null,
+        blogAutomation: await automationStatus(kv),
         time: new Date().toISOString(),
       },
       null,

@@ -52,6 +52,10 @@ import { onRequest as handlePayAttempt, sweepOverdue } from '../functions/api/pa
 import { onRequest as handleActivity } from '../functions/api/activity';
 import { onRequest as handleSendSummary } from '../functions/api/send-summary';
 import { onRequest as handleTrash } from '../functions/api/trash';
+import { onRequest as handleReview } from '../functions/api/review';
+import { onRequest as handleBlogAutomation } from '../functions/api/blog-automation';
+import { runScheduledBlogAutomation } from './blogAutomation';
+import { runScheduledReviewArticles } from './reviewArticles';
 import { canonicalRedirect, withPreviewHeaders } from '../shared/canonical';
 import { brandAssetResponse, robotsResponse, sitemapResponse, withPageSeo } from '../shared/seo';
 
@@ -81,6 +85,11 @@ const ROUTES: Record<string, RouteHandler> = {
   // A visitor leaving a review. The generic writer is admin-only and must
   // stay that way, so this does one thing and appends unapproved.
   '/api/testimonials': handleTestimonials,
+  // The review studio: talk or type, the AI writes it in your style, photos
+  // go into the media pool, and with consent it becomes a blog story.
+  '/api/review': handleReview,
+  // Admin › Blog › Automation: the schedule for automatic articles.
+  '/api/blog-automation': handleBlogAutomation,
   '/api/admin-auth': handleAdminAuth,
   // One endpoint for Gemini, OpenRouter and Workers AI. `/api/cf-ai` stays
   // routed below so an older client build keeps working after a deploy.
@@ -190,8 +199,21 @@ export default {
     return withPreviewHeaders(response, url.hostname, env);
   },
 
-  /** For a `[triggers] crons` entry, should one ever be added to wrangler.toml. */
-  async scheduled(_event: unknown, env: Env, ctx: ExecutionContext): Promise<void> {
-    ctx.waitUntil(sweepOverdue(env));
+  /**
+   * The hourly cron in wrangler.toml. It mostly only looks: whether an
+   * article is due is decided by the schedule saved under Blog › Automation,
+   * so a tick with nothing due costs a KV read or two. Each job is isolated,
+   * so a failing article never stops the payment sweep.
+   */
+  async scheduled(event: { scheduledTime?: number }, env: Env, ctx: ExecutionContext): Promise<void> {
+    const now = event?.scheduledTime ?? Date.now();
+    ctx.waitUntil(sweepOverdue(env).catch((error) => console.error('[scheduled] sweep', error)));
+    for (const job of [runScheduledBlogAutomation, runScheduledReviewArticles]) {
+      try {
+        await job(env, now);
+      } catch (error) {
+        console.error('[scheduled]', error);
+      }
+    }
   },
 };

@@ -24,7 +24,7 @@ import { verifyAdminRequest } from '../../shared/adminAuth';
  * already up.
  */
 
-interface Testimonial {
+export interface Testimonial {
   id: string;
   name: string;
   email: string;
@@ -33,6 +33,17 @@ interface Testimonial {
   profileImage?: string;
   createdAt: string;
   approved?: boolean;
+  /** Set by the review studio (functions/api/review.ts). */
+  style?: string;
+  language?: string;
+  transcript?: string;
+  tourId?: number;
+  tourTitle?: string;
+  photo?: string;
+  media?: Array<{ url: string; type: 'image' | 'video' }>;
+  consent?: { article?: boolean; media?: boolean };
+  session?: string;
+  [key: string]: unknown;
 }
 
 const KEY = 'testimonials';
@@ -48,7 +59,7 @@ const json = (body: unknown, status = 200) =>
 
 const kvOf = (env: Record<string, any>) => env.DATA_KV_F ?? env.DATA_KV;
 
-const load = async (env: Record<string, any>): Promise<Testimonial[]> => {
+export const loadTestimonials = async (env: Record<string, any>): Promise<Testimonial[]> => {
   const kv = kvOf(env);
   if (!kv) return [];
   try {
@@ -62,6 +73,13 @@ const load = async (env: Record<string, any>): Promise<Testimonial[]> => {
   } catch {
     return [];
   }
+};
+
+/** Newest first, and a hard cap so the record cannot grow without bound. */
+export const storeTestimonials = async (env: Record<string, any>, list: Testimonial[]): Promise<void> => {
+  const kv = kvOf(env);
+  if (!kv) throw new Error('This deployment has no KV namespace bound.');
+  await kv.put(KEY, JSON.stringify({ testimonials: list.slice(0, 500) }));
 };
 
 /** Trim, cap, and reject anything that is not a string. */
@@ -124,10 +142,7 @@ export async function onRequest(context: { request: Request; env: Record<string,
     const auth = await verifyAdminRequest(env, request);
     if (auth.ok) entry.approved = true;
 
-    const existing = await load(env);
-    // Newest first, and a hard cap so the record cannot grow without bound.
-    const next = [entry, ...existing].slice(0, 500);
-    await kv.put(KEY, JSON.stringify({ testimonials: next }));
+    await storeTestimonials(env, [entry, ...(await loadTestimonials(env))]);
 
     return json({ ok: true, testimonial: entry, pending: !entry.approved });
   } catch (error: any) {

@@ -1,4 +1,4 @@
-import { ApiError, apiGet, apiPost, apiPut } from './apiClient';
+import { ApiError, apiGetAsAdmin, apiPost, apiPut } from './apiClient';
 
 export interface TestimonialRecord {
   id: string;
@@ -14,6 +14,16 @@ export interface TestimonialRecord {
    * `false` holds one back. Reversing that would silently un-publish the lot.
    */
   approved?: boolean;
+  /** Written in the review studio (/review): how the AI was asked to word it. */
+  style?: 'formal' | 'funny' | 'business';
+  language?: string;
+  tourId?: number;
+  tourTitle?: string;
+  /** Admin-only fields: the public API never returns these. */
+  transcript?: string;
+  photo?: string;
+  media?: Array<{ url: string; type: 'image' | 'video' }>;
+  consent?: { article?: boolean; media?: boolean };
 }
 
 /** A new site begins with no reviews — never with invented guest feedback. */
@@ -60,7 +70,7 @@ const unwrapTestimonialPayload = (payload: unknown): TestimonialRecord[] => {
 /** Everything stored, approved or not. The admin panel wants this one. */
 export const getTestimonials = async (locale?: string): Promise<TestimonialRecord[]> => {
   try {
-    const data = await apiGet<unknown>('testimonials', locale ? { locale } : undefined);
+    const data = await apiGetAsAdmin<unknown>('testimonials', locale ? { locale } : undefined);
     return unwrapTestimonialPayload(data);
   } catch (error) {
     console.warn('Error loading testimonials:', error);

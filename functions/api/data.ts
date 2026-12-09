@@ -1,5 +1,6 @@
 import { verifyAdminRequest } from '../../shared/adminAuth';
 import { isProtectedResource } from '../../shared/paymentConfig';
+import { PUBLIC_REVIEW_FIELDS } from '../../shared/guestReview';
 
 const RESOURCE_WITH_LOCALE = new Set([
   'blog',
@@ -113,7 +114,29 @@ const buildResourceKey = (resource: string, locale?: string) => {
  * admin session and taught operators to ignore the console, which is where the
  * real failures are printed.
  */
-const EMPTY_WHEN_UNSET = new Set(['social-api-settings', 'ai-settings', 'payment-config-public', 'gallery-config']);
+const EMPTY_WHEN_UNSET = new Set(['social-api-settings', 'ai-settings', 'payment-config-public', 'gallery-config', 'image-catalog']);
+
+/**
+ * What a visitor may read of the reviews: the approved ones, and only the
+ * fields a review card shows. The review studio keeps far more on a review —
+ * the guest's email, the transcript of what they said, their consents, the
+ * links to every photo they uploaded — and none of that is public. The admin
+ * (X-Admin-Password) still gets the whole record.
+ */
+const publicTestimonials = (data: any) => {
+  const record = data?.record ?? data;
+  const list: any[] = Array.isArray(record) ? record : Array.isArray(record?.testimonials) ? record.testimonials : [];
+  return {
+    testimonials: list
+      .filter((entry) => !!entry && typeof entry === 'object')
+      .filter((entry) => entry.approved !== false)
+      .map((entry) =>
+        Object.fromEntries(
+          PUBLIC_REVIEW_FIELDS.filter((field) => entry[field] !== undefined).map((field) => [field, entry[field]])
+        )
+      ),
+  };
+};
 
 /** Content that is better read in English than not at all. */
 const FALLBACK_TO_ENGLISH = new Set([
@@ -337,6 +360,18 @@ export async function onRequest(context: { request: Request; env: Record<string,
         }
         return createErrorResponse(`Data for resource '${resource}' not found.`, 404);
       }
+      if (key === 'testimonials') {
+        const auth = await verifyAdminRequest(env, request);
+        return new Response(JSON.stringify(auth.ok ? data : publicTestimonials(data)), {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json',
+            'Cache-Control': auth.ok ? 'private, no-store' : 'public, max-age=60',
+            Vary: 'X-Admin-Password',
+            'X-Data-Source': auth.ok ? source : `${source}; public`,
+          },
+        });
+      }
       return new Response(JSON.stringify(data), {
         status: 200,
         headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60', 'X-Data-Source': source },
@@ -353,6 +388,16 @@ export async function onRequest(context: { request: Request; env: Record<string,
       const body = await request.json().catch(() => null);
       if (body === null) {
         return createErrorResponse('Request body must be valid JSON.', 400);
+      }
+      // The shared image pool lives in this site's KV and nowhere else: the
+      // article writers read it from there (worker/blogAutomation.ts).
+      if (key === 'image-catalog') {
+        const dataKV = env.DATA_KV_F ?? env.DATA_KV;
+        if (!dataKV || typeof dataKV.put !== 'function') {
+          return createErrorResponse('The image pool needs this site\u2019s KV namespace bound.', 503);
+        }
+        await dataKV.put(key, JSON.stringify(body));
+        return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
       }
       await saveStoredData(key, body, env);
       return new Response(JSON.stringify(body), {

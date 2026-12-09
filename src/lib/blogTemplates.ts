@@ -84,6 +84,39 @@ Sections: the short answer; what each day feels like; who each one suits; the
 practical differences (time on the road, time in the water, what is included,
 only as far as the notes say); the verdict for each kind of traveller.`,
   },
+  // Three more shapes, from bavaro.tours, used by the automatic articles.
+  {
+    id: "local-culture",
+    label: { en: "Local culture & flavours", es: "Cultura y sabores locales", fr: "Culture et saveurs locales", de: "Kultur und Geschmack vor Ort" },
+    hint: "A respectful, people-centred look at Dominican culture connected to the selected tour.",
+    title: "A specific local encounter or tradition, accurately named and grounded in the brief.",
+    structure: `Build a respectful culture-and-place feature around details actually supplied by the
+operator or selected tour. Use 5 sections: setting, people and local knowledge,
+food/music/craft only when confirmed, how visitors can participate respectfully,
+and practical context. Do not exoticise residents, invent traditions, or imply
+that one encounter represents all Dominican life.`
+  },
+  {
+    id: "family",
+    label: { en: "Family adventure", es: "Aventura en familia", fr: "Aventure en famille", de: "Familienabenteuer" },
+    hint: "A realistic family-focused guide, including preparation and age-appropriate expectations.",
+    title: "A clear family benefit and the specific excursion, not a generic promise.",
+    structure: `Write for the selected family audience without assuming every family is alike.
+Use 5 sections: what children and adults may enjoy, how to prepare, moments to
+share, practical comfort and safety questions that need confirmation, and who
+may prefer another plan. Do not claim age suitability or safety guarantees
+unless the operator notes provide them.`
+  },
+  {
+    id: "romantic",
+    label: { en: "A slower escape for two", es: "Una escapada en pareja", fr: "Une parenthèse à deux", de: "Eine Auszeit zu zweit" },
+    hint: "An intimate, grounded story for couples without resorting to clichés.",
+    title: "An inviting specific moment for two, connected to the selected tour.",
+    structure: `Write a warm, unhurried feature for two people. Use 5 sections: the shared
+setting, a moment worth slowing down for, how to make the day comfortable,
+what is genuinely included versus optional, and who this experience suits.
+Avoid wedding or honeymoon assumptions and avoid generic romance clichés.`
+  },
 ];
 
 export const templateById = (id: string): BlogTemplate =>

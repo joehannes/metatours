@@ -570,6 +570,84 @@ const runProvider = async (
   return runCloudflare(env, config, prompt, system, maxTokens, temperature, attempts);
 };
 
+/**
+ * Text for jobs that run without an admin watching — scheduled articles,
+ * articles written from a guest's review, a guest's review itself.
+ *
+ * Ported from bavaro.tours. It starts with the provider chosen under AI
+ * settings and falls through every other usable one, so a spent quota on one
+ * service does not stop the blog. A small Workers AI model picked for quick
+ * admin drafts is swapped for the 70b one here: an unattended 900-word article
+ * from an 8b model is not something to publish.
+ */
+const STRONG_CLOUDFLARE_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+const SMALL_MODEL = /(?:^|[-_/])(?:[1-9]|1[0-4])(?:\.\d)?b(?:[-_]|$)/i;
+
+const automationSettings = (settings: AISettings): AISettings => {
+  const cloudflare = settings.cloudflare;
+  if (!cloudflare || !SMALL_MODEL.test(cloudflare.selectedModel || '')) return settings;
+  return { ...settings, cloudflare: { ...cloudflare, selectedModel: STRONG_CLOUDFLARE_MODEL } };
+};
+
+const isProvider = (value: unknown): value is Provider =>
+  typeof value === 'string' && (PROVIDERS as string[]).includes(value);
+
+export interface AutomationText {
+  text: string;
+  model: string;
+  provider: Provider;
+}
+
+export const generateAutomationText = async (
+  env: Record<string, any>,
+  prompt: string,
+  maxTokens = 3200,
+  options: { system?: string; temperature?: number } = {}
+): Promise<AutomationText> => {
+  const settings = automationSettings(await loadSettings(env));
+  const preferred: Provider = isProvider(settings.activeProvider) ? settings.activeProvider : 'cloudflare';
+  const providers = [preferred, ...PROVIDERS.filter((provider) => provider !== preferred)].filter((provider) =>
+    providerIsUsable(provider, settings, env)
+  );
+  if (!providers.length) {
+    throw new Error('No AI provider is available. Configure ChatGPT (OpenAI), OpenRouter or Gemini, or use this Worker’s Workers AI binding.');
+  }
+
+  let origin = 'https://franciatours.johannes-neugschwentner.workers.dev';
+  try {
+    if (typeof env.SITE_URL === 'string') origin = new URL(env.SITE_URL).origin;
+  } catch {
+    console.warn('[automation] Invalid SITE_URL; using the workers.dev origin for OpenRouter.');
+  }
+
+  const attempts: Attempt[] = [];
+  const failures: string[] = [];
+  for (const provider of providers) {
+    try {
+      const result = await runProvider(
+        provider,
+        env,
+        settings,
+        prompt,
+        options.system ??
+          'Write polished, natural travel journalism. Keep all private reasoning, analysis, planning, and model commentary out of the response. Return only the requested finished copy.',
+        maxTokens,
+        options.temperature ?? 0.75,
+        undefined,
+        origin,
+        attempts
+      );
+      return { text: result.text, model: result.model, provider };
+    } catch (error) {
+      const attempt = [...attempts].reverse().find((item) => item.provider === provider);
+      failures.push(
+        explain(provider, attempt?.status, attempt?.detail || (error instanceof Error ? error.message : String(error)))
+      );
+    }
+  }
+  throw new Error(failures.join(' | ') || 'All configured AI providers failed to generate the text.');
+};
+
 export async function onRequest(context: { request: Request; env: Record<string, any> }) {
   const { request, env } = context;
 

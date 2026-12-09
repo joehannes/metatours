@@ -153,6 +153,21 @@ export const apiGet = async <T>(resource: string, params?: Record<string, string
   }
 };
 
+/**
+ * A read that the server answers differently for the admin — the reviews,
+ * whose emails, transcripts and unapproved entries a visitor never receives.
+ * Without a stored password it is an ordinary public read.
+ */
+export const apiGetAsAdmin = async <T>(resource: string, params?: Record<string, string | number | boolean>): Promise<T> => {
+  const password = getAdminPassword();
+  if (!password) return apiGet<T>(resource, params);
+  try {
+    return await apiFetch<T>(resource, params, { method: 'GET', headers: { 'X-Admin-Password': password }, cache: 'no-store' });
+  } catch {
+    return apiGet<T>(resource, params);
+  }
+};
+
 export const apiPut = async <T>(resource: string, body: unknown, params?: Record<string, string | number | boolean>): Promise<T> => {
   const password = getAdminPassword();
   return apiFetch<T>(resource, params, {
