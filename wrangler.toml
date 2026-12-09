@@ -1,12 +1,16 @@
 # ==============================================================================
-# Tour Cana RD VIP — Cloudflare Worker (static assets + API routes)
+# Francia Tours (Punta Cana · Soy RD) — Cloudflare Worker (static assets + API routes)
 # ==============================================================================
 #
 # A SEPARATE SITE out of the same repository, not a change to any existing one.
 # `wrangler deploy` addresses a Worker by name, so the name below is the only
 # thing that decides where this site lands.
 #
-# Served at https://tourcanardvip.johannes-neugschwentner.workers.dev
+# Served at https://franciatours.johannes-neugschwentner.workers.dev
+#
+# Built from the `puntacanasoyrd_francia` branch. It started as a copy of
+# tourcanardvip and is its own site now: its own Worker, its own KV, its own
+# design.
 #
 # The Cloudflare project deploys with `npx wrangler deploy`, the Workers
 # command. It needs `main` (a script entry point) and `[assets]` (a directory to
@@ -19,7 +23,7 @@
 # now Workers-shaped. worker/index.ts dispatches to the same functions/*
 # handlers the Pages deployment used, so no endpoint logic is duplicated.
 
-name = "tourcanardvip"
+name = "franciatours"
 main = "worker/index.ts"
 compatibility_date = "2024-05-01"
 
@@ -63,15 +67,26 @@ run_worker_first = true
 binding = "AI"
 
 # ==============================================================================
+# Cron
+# ==============================================================================
+#
+# Once an hour the Worker looks at the schedule saved under Admin › Blog ›
+# Automation and at the queue of guest reviews waiting to become articles.
+# Whether anything is due is decided there, not here: a tick with nothing due
+# costs one KV read. See worker/index.ts `scheduled`.
+[triggers]
+crons = ["17 * * * *"]
+
+# ==============================================================================
 # KV
 # ==============================================================================
 #
-# This is Tour Cana RD VIP's own namespace. It is deliberately pinned by ID
+# This is Francia Tours' own namespace. It is deliberately pinned by ID
 # so deployment can never fall back to another operator's stored data.
-# Namespace "tourcanardvip-data"
+# Namespace "franciatours-data"
 [[kv_namespaces]]
 binding = "DATA_KV_F"
-id = "ea23758459834f69a115b9f7b848e9e4"
+id = "26c813c28c6f4d4fb1864c52c2ffc5f9"
 
 # ==============================================================================
 # Environment variables
@@ -97,12 +112,12 @@ id = "ea23758459834f69a115b9f7b848e9e4"
 # serving another's pages there is otherwise nothing to read: these two lines
 # make a wrongly-routed domain say so in one request. They are labels, not
 # settings — nothing reads them but the health endpoint.
-SITE = "tourcanardvip"
-SITE_BRANCH = "tourcanardvip"
+SITE = "franciatours"
+SITE_BRANCH = "puntacanasoyrd_francia"
 # The address search engines should find this site under: every canonical
 # link, sitemap entry and social card points here (shared/seo.ts), and a
 # workers.dev host that is not this address is kept out of the index.
-SITE_URL = "https://tourcanardvip.johannes-neugschwentner.workers.dev"
+SITE_URL = "https://franciatours.johannes-neugschwentner.workers.dev"
 # The language the site opens in, and so the language of its page titles.
 SITE_LOCALE = "en"
 
