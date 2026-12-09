@@ -282,7 +282,7 @@ const Review: React.FC = () => {
         body: JSON.stringify(body),
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.ok) throw new Error(data.error || `HTTP ${response.status}`);
+      if (!response.ok || !data.ok) throw new Error(data.error || (response.ok ? '' : `HTTP ${response.status}`));
       return data;
     },
     [session]
@@ -479,7 +479,7 @@ const Review: React.FC = () => {
 
   if (done) {
     return (
-      <section className="section-shell py-16 md:py-24">
+      <section className="section-shell pb-16 pt-28 md:pb-24 md:pt-36">
         <div className="studio-card mx-auto max-w-xl text-center">
           <span className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-jungle text-3xl text-white">
             <FaCheck aria-hidden="true" />
@@ -496,7 +496,7 @@ const Review: React.FC = () => {
   }
 
   return (
-    <section className="section-shell py-10 md:py-16">
+    <section className="section-shell pb-12 pt-28 md:pb-16 md:pt-36">
       <header className="mx-auto max-w-2xl text-center">
         <p className="kicker">{t('kicker')}</p>
         <h1 className="display-lg mt-2 text-ink">{t('title')}</h1>

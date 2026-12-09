@@ -8,4 +8,4 @@ Disallow: /admin
 Disallow: /cart
 Disallow: /payment
 
-Sitemap: https://tourcanardvip.johannes-neugschwentner.workers.dev/sitemap.xml
+Sitemap: https://franciatours.johannes-neugschwentner.workers.dev/sitemap.xml

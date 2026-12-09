@@ -26,6 +26,7 @@ import type { StepId } from '../../planner/questions';
 import { STEP_ICONS } from '../../planner/icons';
 import { localeText } from '../../lib/localeText';
 import { TbFileTypePdf } from 'react-icons/tb';
+import { WeekBoard } from './WeekBoard';
 
 /** A refine tile's symbol: the question's own line icon. */
 const RefineIcon: React.FC<{ step: StepId }> = ({ step }) => {
@@ -155,6 +156,9 @@ export const PlanResult: React.FC = () => {
           <ProfileChips />
         </div>
       </motion.header>
+
+      {/* ── Francia's week board: the stay as a fridge calendar ──────────── */}
+      <WeekBoard days={plan.days} locale={locale} />
 
       {/* ── Fine-tune: the optional answers, each with what it changes ───── */}
       {refinements.length > 0 && (

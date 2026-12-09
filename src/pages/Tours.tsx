@@ -1,5 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { HiOutlineSearch, HiX, HiAdjustments } from 'react-icons/hi';
+import { FaWhatsapp } from 'react-icons/fa';
+import { useSearchParams } from 'react-router-dom';
+import { useBrand } from '../contexts/BrandContext';
+import { generateWhatsAppMessage } from '../utils/whatsapp';
 import TourCard from '../components/TourCard';
 import { getServiceSlug, Tour } from '../services/toursService';
 import { useI18n, type Locale } from '../contexts/I18nContext';
@@ -13,14 +17,33 @@ import { playClickFx } from '../lib/soundEngine';
 type L = Record<Locale, string>;
 
 const COPY = {
-  kicker: { en: 'Excursions', es: 'Excursiones', fr: 'Excursions', de: 'Ausflüge' },
-  title: { en: 'Pick your day', es: 'Elige tu día', fr: 'Choisissez votre journée', de: 'Wähle deinen Tag' },
+  kicker: { en: 'Honest tickets', es: 'Tickets honestos', fr: 'Billets honnêtes', de: 'Ehrliche Tickets' },
+  title: { en: 'Pick your island day', es: 'Elige tu día de isla', fr: 'Choisissez votre journée', de: 'Wähle deinen Inseltag' },
   subtitle: {
-    en: 'Islands, jungle, culture and open sea — every excursion with hotel pickup, certified guides and the price upfront.',
-    es: 'Islas, selva, cultura y mar abierto: cada excursión con recogida en el hotel, guías certificados y el precio claro.',
-    fr: 'Îles, jungle, culture et grand large — chaque excursion avec prise en charge à l’hôtel, guides certifiés et prix affiché.',
-    de: 'Inseln, Dschungel, Kultur und offenes Meer — jeder Ausflug mit Hotelabholung, zertifizierten Guides und Preis vorab.',
+    en: 'Islands, jungle, culture and open sea. The price on the ticket is the price per person — no “resort fee” waiting at the bus.',
+    es: 'Islas, selva, cultura y mar abierto. El precio del ticket es por persona — sin sorpresas en la guagua.',
+    fr: 'Îles, jungle, culture et grand large. Le prix du billet est par personne — pas de « supplément » qui attend au bus.',
+    de: 'Inseln, Dschungel, Kultur und offenes Meer. Der Ticketpreis gilt pro Person – kein „Zuschlag“, der am Bus wartet.',
   },
+  hereTitle: {
+    en: 'Already here? Tomorrow’s trips first.',
+    es: '¿Ya estás aquí? Lo de mañana primero.',
+    fr: 'Déjà sur place ? Les sorties de demain d’abord.',
+    de: 'Schon da? Erst die Ausflüge für morgen.',
+  },
+  hereText: {
+    en: 'Short and half-day trips are at the top. Message Francia today and she’ll tell you what still has seats tomorrow and when the pickup is — no tour-desk sales talk.',
+    es: 'Arriba van los tours cortos y de medio día. Escríbele hoy a Francia y te dice qué tiene cupo mañana y a qué hora te recogen — sin charla de vendedor.',
+    fr: 'Les sorties courtes et demi-journées sont en haut. Écrivez à Francia aujourd’hui : elle vous dit ce qui a encore de la place demain et l’heure de prise en charge — sans baratin.',
+    de: 'Kurze und halbtägige Ausflüge stehen oben. Schreib Francia heute, und sie sagt dir, was morgen noch frei ist und wann du abgeholt wirst – ohne Verkaufsgespräch.',
+  },
+  hereWa: {
+    en: 'Hi Francia! I’m already in Punta Cana — what can I do tomorrow?',
+    es: '¡Hola Francia! Ya estoy en Punta Cana — ¿qué puedo hacer mañana?',
+    fr: 'Bonjour Francia ! Je suis déjà à Punta Cana — que puis-je faire demain ?',
+    de: 'Hallo Francia! Ich bin schon in Punta Cana – was kann ich morgen machen?',
+  },
+  hereCta: { en: 'WhatsApp Francia', es: 'Escribir a Francia', fr: 'WhatsApp Francia', de: 'Francia schreiben' },
   destKicker: { en: 'Top destinations', es: 'Destinos top', fr: 'Destinations phares', de: 'Top-Ziele' },
   destTitle: { en: 'Where do you want to go?', es: '¿A dónde quieres ir?', fr: 'Où voulez-vous aller ?', de: 'Wohin soll es gehen?' },
   tours: { en: 'tours', es: 'tours', fr: 'excursions', de: 'Touren' },
@@ -69,7 +92,11 @@ const Tours: React.FC = () => {
   const [facets, setFacets] = useState<Set<FacetId>>(new Set());
   const [place, setPlace] = useState('');
   const [length, setLength] = useState<LengthKey>('any');
-  const [sort, setSort] = useState<SortKey>('popular');
+  const [searchParams] = useSearchParams();
+  // "I'm already here" (/tours?here=1): the shortest trips first.
+  const here = searchParams.get('here') === '1';
+  const { brandSettings } = useBrand();
+  const [sort, setSort] = useState<SortKey>(here ? 'quick' : 'popular');
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [showFilters, setShowFilters] = useState(false);
 
@@ -154,6 +181,26 @@ const Tours: React.FC = () => {
   return (
     <div className="pb-24">
       <PageHeader tone="lagoon" kicker={COPY.kicker[locale]} title={COPY.title[locale]} subtitle={COPY.subtitle[locale]} />
+
+      {here && (
+        <section className="section-shell -mt-6 relative z-10 mb-6">
+          <div className="flex flex-col gap-4 rounded-[1.4rem] bg-jungle p-5 text-white shadow-ink sm:flex-row sm:items-center sm:justify-between sm:p-6">
+            <div>
+              <p className="font-display text-xl font-extrabold sm:text-2xl">{COPY.hereTitle[locale]}</p>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">{COPY.hereText[locale]}</p>
+            </div>
+            <a
+              href={generateWhatsAppMessage(brandSettings.phoneNumber, COPY.hereWa[locale])}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => playClickFx()}
+              className="btn-wa shrink-0"
+            >
+              <FaWhatsapp className="h-5 w-5" /> {COPY.hereCta[locale]}
+            </a>
+          </div>
+        </section>
+      )}
 
       {/* Top destinations — a reel; a card filters the list below. */}
       {destinations.length > 0 && (

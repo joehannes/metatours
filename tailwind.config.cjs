@@ -1,12 +1,13 @@
 /**
- * Tour Cana RD VIP — polished Caribbean colour.
+ * Francia Tours — "Larimar & Flamboyán".
  *
- * Action-documentary photography graded like a jet-set film: ivory and sand
- * where the other cut was black, charcoal ink, amber for energy, a thin line
- * of champagne gold for the luxury, and WhatsApp green for the one thing every
- * page wants you to press. Anton for the shouting, Barlow for the reading.
+ * Larimar, the blue stone found only in the Dominican Republic, for the sea
+ * and for calm; flamboyán, the red-orange tree that blooms in June, for every
+ * action; mamajuana amber for warmth and prices; cacao instead of navy for
+ * ink; coco cream for paper. Bricolage Grotesque for the shouting, Figtree
+ * for the reading, Caveat for Francia's handwritten notes.
  *
- * The nine colour families every branch defines are all here, under the same
+ * The nine colour families every branch defines are all here under the same
  * names, so the shared admin and planner code keeps resolving. Only their
  * values are this site's own.
  */
@@ -17,62 +18,62 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Deep blue, sea glass and warm sand taken from the Tour Cana mark.
+        // Cacao: the ink. Warmer than navy, softer than black.
         ink: {
-          DEFAULT: '#093B70',
-          soft: '#46627C',
-          light: '#7B94A9',
+          DEFAULT: '#2B1D17',
+          soft: '#5E4B40',
+          light: '#907C70',
         },
-        // Ivory, sand and the white of a card.
+        // Coco cream, sand, and the white of a card.
         paper: {
-          DEFAULT: '#FBF8F0',
-          warm: '#EFF8F5',
-          deep: '#D7EBE4',
+          DEFAULT: '#FFF6E9',
+          warm: '#FCEBD3',
+          deep: '#F3DCBC',
           card: '#FFFFFF',
         },
-        // Amber: the energy colour. Buttons, ranks, the price.
+        // Mamajuana amber: prices, stars, warmth.
         mango: {
-          light: '#FFDFAA',
-          DEFAULT: '#F6AB48',
-          dark: '#BD6F16',
+          light: '#FBDDAD',
+          DEFAULT: '#E9A23B',
+          dark: '#A3621A',
         },
         hibiscus: {
-          light: '#FFB8AC',
-          DEFAULT: '#E4553F',
-          dark: '#B63B28',
+          light: '#FFC6B8',
+          DEFAULT: '#E0432A',
+          dark: '#AF2D18',
         },
-        // The logo's Caribbean blue.
+        // Larimar, deepened enough to carry white text.
         lagoon: {
-          light: '#BCE9EE',
-          DEFAULT: '#0875AA',
-          dark: '#075486',
+          light: '#C2EAF4',
+          DEFAULT: '#1A86A8',
+          dark: '#0F6280',
         },
         sky: {
-          light: '#D3F2F5',
-          DEFAULT: '#39A8D5',
-          dark: '#1479A9',
+          light: '#DDF3F8',
+          DEFAULT: '#36A9C9',
+          dark: '#1F87A6',
         },
-        // The logo's palm green; WhatsApp gets its own brighter one below.
+        // Palm green; WhatsApp gets its own brighter one below.
         jungle: {
-          light: '#BDE8D7',
-          DEFAULT: '#158D72',
-          dark: '#0D6954',
+          light: '#CBEBD3',
+          DEFAULT: '#23824F',
+          dark: '#17603A',
         },
         sunset: {
-          light: '#FFD0BD',
-          DEFAULT: '#EF7B4F',
-          dark: '#C95B36',
+          light: '#FFD6C2',
+          DEFAULT: '#F2784B',
+          dark: '#C2522A',
         },
         grape: {
-          light: '#D8CCF0',
-          DEFAULT: '#7A5DC3',
-          dark: '#56409A',
+          light: '#F5CDE6',
+          DEFAULT: '#A3367F',
+          dark: '#7C2560',
         },
-        // Champagne gold: hairlines, small caps, the luxury.
+        // Mamajuana gold: hairlines and small caps.
         gold: {
-          light: '#F5DFB1',
-          DEFAULT: '#D7A54B',
-          dark: '#A8711E',
+          light: '#F6DDB2',
+          DEFAULT: '#C9822B',
+          dark: '#94591A',
         },
         whatsapp: {
           DEFAULT: '#25D366',
@@ -80,58 +81,59 @@ module.exports = {
         },
         // Roles the admin panel is written against.
         coral: {
-          deep: '#B63B28',
+          deep: '#AF2D18',
         },
         sea: {
-          deep: '#155B8F',
+          deep: '#0F6280',
         },
         abyss: {
-          DEFAULT: '#14161A',
-          light: '#23272E',
+          DEFAULT: '#2B1D17',
+          light: '#3D2B22',
         },
 
-        tropicalGreen: '#158D72',
-        tropicalBlue: '#39A8D5',
-        sandyBeige: '#EFF8F5',
-        sunsetOrange: '#EF7B4F',
-        oceanWave: '#0875AA',
+        tropicalGreen: '#23824F',
+        tropicalBlue: '#36A9C9',
+        sandyBeige: '#FCEBD3',
+        sunsetOrange: '#F2784B',
+        oceanWave: '#1A86A8',
       },
       // `border-ink` is everywhere in the shared markup: here a fine hairline.
       borderColor: {
         ink: {
-          DEFAULT: 'rgb(7 84 134 / 0.14)',
-          soft: 'rgb(7 84 134 / 0.22)',
-          light: 'rgb(7 84 134 / 0.08)',
+          DEFAULT: 'rgb(43 29 23 / 0.14)',
+          soft: 'rgb(43 29 23 / 0.22)',
+          light: 'rgb(43 29 23 / 0.08)',
         },
       },
       fontFamily: {
-        heading: ['Sora', 'system-ui', 'sans-serif'],
-        display: ['Sora', 'system-ui', 'sans-serif'],
-        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
-        sans: ['Manrope', 'system-ui', 'sans-serif'],
-        body: ['Manrope', 'system-ui', 'sans-serif'],
-        condensed: ['Sora', 'system-ui', 'sans-serif'],
-        accent: ['"DM Serif Display"', 'Georgia', 'serif'],
-        script: ['"DM Serif Display"', 'Georgia', 'serif'],
+        heading: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        serif: ['Caveat', 'cursive'],
+        sans: ['Figtree', 'system-ui', 'sans-serif'],
+        body: ['Figtree', 'system-ui', 'sans-serif'],
+        condensed: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        accent: ['Caveat', 'cursive'],
+        script: ['Caveat', 'cursive'],
+        hand: ['Caveat', 'cursive'],
       },
       backgroundImage: {
-        'sun-rays': 'radial-gradient(circle at 70% 20%, rgba(246,171,72,0.32) 0%, transparent 60%)',
-        'sky-wash': 'linear-gradient(180deg, #FFFFFF 0%, #FBF8F0 100%)',
-        'sunset-wash': 'linear-gradient(135deg, #FFDFAA 0%, #F6AB48 55%, #EF7B4F 100%)',
-        'lagoon-wash': 'linear-gradient(135deg, #BCE9EE 0%, #0875AA 100%)',
-        'jungle-wash': 'linear-gradient(135deg, #BDE8D7 0%, #158D72 100%)',
-        'paper-wash': 'linear-gradient(180deg, #FBF8F0 0%, #EFF8F5 100%)',
-        'abyss-wash': 'linear-gradient(180deg, #075486 0%, #06305D 100%)',
+        'sun-rays': 'radial-gradient(circle at 70% 20%, rgba(233,162,59,0.32) 0%, transparent 60%)',
+        'sky-wash': 'linear-gradient(180deg, #FFFFFF 0%, #FFF6E9 100%)',
+        'sunset-wash': 'linear-gradient(135deg, #FBDDAD 0%, #E9A23B 55%, #E0432A 100%)',
+        'lagoon-wash': 'linear-gradient(135deg, #C2EAF4 0%, #1A86A8 100%)',
+        'jungle-wash': 'linear-gradient(135deg, #CBEBD3 0%, #23824F 100%)',
+        'paper-wash': 'linear-gradient(180deg, #FFF6E9 0%, #FCEBD3 100%)',
+        'abyss-wash': 'linear-gradient(180deg, #3D2B22 0%, #2B1D17 100%)',
       },
       boxShadow: {
-        'ink-sm': '0 2px 8px -3px rgba(20, 22, 26, 0.18)',
-        'ink': '0 12px 30px -14px rgba(20, 22, 26, 0.28)',
-        'ink-lg': '0 24px 50px -22px rgba(20, 22, 26, 0.34)',
-        'ink-xl': '0 36px 70px -28px rgba(20, 22, 26, 0.4)',
-        'mango': '0 14px 30px -14px rgba(194, 120, 18, 0.55)',
-        'lagoon': '0 14px 30px -14px rgba(21, 91, 143, 0.5)',
-        'hibiscus': '0 14px 30px -14px rgba(182, 59, 40, 0.5)',
-        'lift': '0 16px 34px -16px rgba(20, 22, 26, 0.4)',
+        'ink-sm': '0 2px 8px -3px rgba(43, 29, 23, 0.18)',
+        'ink': '0 12px 30px -14px rgba(43, 29, 23, 0.28)',
+        'ink-lg': '0 24px 50px -22px rgba(43, 29, 23, 0.34)',
+        'ink-xl': '0 36px 70px -28px rgba(43, 29, 23, 0.4)',
+        'mango': '0 14px 30px -14px rgba(163, 98, 26, 0.55)',
+        'lagoon': '0 14px 30px -14px rgba(15, 98, 128, 0.5)',
+        'hibiscus': '0 14px 30px -14px rgba(175, 45, 24, 0.5)',
+        'lift': '0 16px 34px -16px rgba(43, 29, 23, 0.4)',
         'glow': '0 0 0 4px rgba(242, 163, 58, 0.3)',
         'gold': '0 0 0 1px rgba(198, 161, 91, 0.45)',
       },

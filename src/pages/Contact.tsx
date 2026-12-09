@@ -42,7 +42,7 @@ const Contact = () => {
               className="mt-6 rounded-[18px] border-[2.5px] border-ink"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Tour Cana RD VIP location"
+              title="Map"
             ></iframe>
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${OFFICE.lat},${OFFICE.lng}`}

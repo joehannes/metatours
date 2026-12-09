@@ -18,9 +18,15 @@ import { track } from '../lib/activity';
 
 export type PlannerStage = 'intro' | 'questions' | 'result';
 
+/** The three questions of "Surprise me" (/plan?quick=1). */
+const QUICK_STEPS: StepId[] = ['partyType', 'interests', 'energy'];
+
 interface PlannerContextValue {
   stage: PlannerStage;
   start: () => void;
+  /** "Surprise me": only who, what and how wild — the rest stays default. */
+  quick: boolean;
+  setQuick: (quick: boolean) => void;
   reset: () => void;
   resume: () => void;
 
@@ -92,6 +98,7 @@ export const PlannerProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [banned, setBanned] = useState<string[]>([]);
   const [lastAdded, setLastAdded] = useState<string | null>(null);
   const [refining, setRefining] = useState<StepId | null>(null);
+  const [quick, setQuick] = useState(false);
   const [catalogue, setCatalogue] = useState<CatalogueEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [hydrated, setHydrated] = useState(false);
@@ -144,7 +151,12 @@ export const PlannerProvider: React.FC<{ children: React.ReactNode }> = ({ child
     };
   }, [locale]);
 
-  const coreSteps = useMemo(() => visibleSteps(profile), [profile]);
+  const coreSteps = useMemo(() => {
+    const all = visibleSteps(profile);
+    if (!quick) return all;
+    const short = all.filter((step) => QUICK_STEPS.includes(step.id));
+    return short.length ? short : all;
+  }, [profile, quick]);
   const refinements = useMemo(() => refineSteps(profile), [profile]);
   // A fine-tune is a one-question detour: it is the whole flow until answered.
   const steps = useMemo(() => {
@@ -324,6 +336,8 @@ export const PlannerProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const value: PlannerContextValue = {
     stage,
     start,
+    quick,
+    setQuick,
     reset,
     resume,
     profile,

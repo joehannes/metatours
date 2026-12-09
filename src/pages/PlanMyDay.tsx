@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { localeText } from '../lib/localeText';
 import { motion } from 'framer-motion';
 import { usePlanner } from '../contexts/PlannerContext';
@@ -20,7 +21,17 @@ const StepIcon: React.FC<{ id: StepId }> = ({ id }) => {
 };
 
 const PlanMyDay: React.FC = () => {
-  const { stage, steps, stepIndex, loading, refining, hasProgress } = usePlanner();
+  const { stage, steps, stepIndex, loading, refining, hasProgress, quick, setQuick, start } = usePlanner();
+  const [searchParams] = useSearchParams();
+  const wantsQuick = searchParams.get('quick') === '1';
+
+  // "Surprise me" (/plan?quick=1): straight into three questions, no intro.
+  // "Build my week" (/plan): the full set, so a quick run does not stick.
+  useEffect(() => {
+    if (wantsQuick !== quick) setQuick(wantsQuick);
+    if (wantsQuick && stage === 'intro') start();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wantsQuick]);
   const copy = usePlannerCopy();
   const { locale } = useI18n();
   const { brandSettings } = useBrand();
@@ -28,10 +39,10 @@ const PlanMyDay: React.FC = () => {
   useEffect(() => {
     const previous = document.title;
     document.title = localeText(locale, {
-      en: 'Plan My Day · Punta Cana Excursions',
-      es: 'Planea mi Día · Excursiones en Punta Cana',
-      de: 'Meinen Tag planen · Ausflüge in Punta Cana',
-      fr: 'Planifier ma journée · Excursions à Punta Cana',
+      en: 'Plan My Week · Punta Cana Excursions',
+      es: 'Arma tu semana · Excursiones en Punta Cana',
+      de: 'Meine Woche planen · Ausflüge in Punta Cana',
+      fr: 'Composer ma semaine · Excursions à Punta Cana',
     });
     return () => {
       document.title = previous;

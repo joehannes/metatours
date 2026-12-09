@@ -13,22 +13,25 @@ import { generateWhatsAppMessage } from '../utils/whatsapp';
 import { generateBlogListStructuredData } from '../utils/seoHelpers';
 import { getIntroStoryPreferred, StoryData } from '../services/introStoryService';
 import { useBlog } from '../contexts/BlogContext';
-import PathwaysSection from '../components/home/PathwaysSection';
+import WeekTeaser from '../components/home/WeekTeaser';
+import ReviewStudioCta from '../components/home/ReviewStudioCta';
+import FranciaFaq from '../components/home/FranciaFaq';
 import { playClickFx } from '../lib/soundEngine';
 import MomentsGallery from '../components/edt/home/MomentsGallery';
 import TopToursGallery from '../components/edt/home/TopToursGallery';
 import WelcomeSection from '../components/edt/home/WelcomeSection';
 import PromisesSection from '../components/edt/home/PromisesSection';
 import TopTransfersGallery from '../components/edt/home/TopTransfersGallery';
-import RecognitionSection from '../components/edt/home/RecognitionSection';
 
 const HERO_BACKGROUND_IMAGE = '/imgs/edt/banners/hero-party.webp';
 
 /**
- * The landing page, top to bottom: the hero,
- * the gallery of real moments, the ranked best sellers, the welcome and its
- * story, why us, the transfers, certifications, guest reviews, the call to
- * action and the two ways to build a day.
+ * Francia Tours' landing page, in the order a guest decides (FRANCIA_UX.md):
+ *
+ *   the four doors (choose your speed) → honest-price tickets → the week
+ *   board, shown not explained → real moments → who Francia is → why trust
+ *   us → what guests say, and the studio to say it yourself → the questions
+ *   everybody asks → transfers → one last nudge.
  */
 const Home: React.FC = () => {
   const { brandSettings } = useBrand();
@@ -84,17 +87,17 @@ const Home: React.FC = () => {
 
       <Hero backgroundImage={HERO_BACKGROUND_IMAGE} />
 
-      {/* Between the hero and the welcome: the gallery, then the best sellers. */}
-      <MomentsGallery />
       <TopToursGallery />
+      <WeekTeaser />
+      <MomentsGallery />
 
       <WelcomeSection />
       <PromisesSection />
 
-      {/* Transfers, then who stands behind us, then what guests say. */}
-      <TopTransfersGallery />
-      <RecognitionSection />
       <TestimonialDisplay locale={locale} />
+      <ReviewStudioCta />
+      <FranciaFaq />
+      <TopTransfersGallery />
 
       {/* The call to action. */}
       <section id="perfect-day" className="home-section relative overflow-hidden bg-ink text-white">
@@ -105,9 +108,9 @@ const Home: React.FC = () => {
           <div className="hero-grain absolute inset-0" />
         </div>
         <div className="section-shell relative py-28 text-center sm:py-36">
-          <span className="kicker kicker-light justify-center">{say({ en: 'Your move', es: 'Tu turno', fr: 'À vous de jouer', de: 'Dein Zug' })}</span>
+          <span className="kicker kicker-light justify-center">{say({ en: 'Out-of-office: on', es: 'Modo vacaciones: activado', fr: 'Message d’absence : activé', de: 'Abwesenheitsnotiz: an' })}</span>
           <h2 className="display-lg mx-auto mt-5 max-w-4xl text-white">
-            {storyData?.storyTitle || say({ en: 'Ready for your perfect day in paradise?', es: '¿Listo para tu día perfecto en el paraíso?', fr: 'Prêt pour votre journée parfaite au paradis ?', de: 'Bereit für deinen perfekten Tag im Paradies?' })}
+            {storyData?.storyTitle || say({ en: 'The buffet will still be there when you get back.', es: 'El buffet va a seguir ahí cuando vuelvas.', fr: 'Le buffet sera toujours là à votre retour.', de: 'Das Buffet ist noch da, wenn du zurückkommst.' })}
           </h2>
           {storyData?.storyTagline && <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{storyData.storyTagline}</p>}
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
@@ -137,9 +140,6 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
-
-      {/* Closing: catalogue mode vs. the guided planner. */}
-      <PathwaysSection />
 
       {/* Social videos — only when there are any. */}
       <SocialMediaVideos />

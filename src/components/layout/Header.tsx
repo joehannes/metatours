@@ -39,6 +39,7 @@ const NAV: NavItem[] = [
   { to: '/transport', id: 'nav.transport', fallback: 'Transfers', match: (p) => p.startsWith('/transport') || p.startsWith('/details/transport') },
   { to: '/plan', id: 'nav.plan', fallback: 'Plan my day', match: (p) => p.startsWith('/plan') },
   { to: '/blog', id: 'nav.blog', fallback: 'Blog', match: (p) => p.startsWith('/blog') },
+  { to: '/review', id: 'nav.review', fallback: 'Review', match: (p) => p.startsWith('/review') },
   { to: '/about', id: 'nav.about', fallback: 'About', match: (p) => p.startsWith('/about') },
   { to: '/contact', id: 'nav.contact', fallback: 'Contact', match: (p) => p.startsWith('/contact') },
 ];
@@ -47,14 +48,28 @@ const ABOUT_LABEL: Record<Locale, string> = { en: 'About us', es: 'Nosotros', fr
 const BOOK_LABEL: Record<Locale, string> = { en: 'Book now', es: 'Reservar', fr: 'Réserver', de: 'Buchen' };
 const MENU_LABEL: Record<Locale, string> = { en: 'Menu', es: 'Menú', fr: 'Menu', de: 'Menü' };
 const WA_HELLO: Record<Locale, string> = {
-  en: 'Hi! I would like to book an excursion.',
-  es: '¡Hola! Me gustaría reservar una excursión.',
-  fr: 'Bonjour ! Je voudrais réserver une excursion.',
-  de: 'Hallo! Ich möchte einen Ausflug buchen.',
+  en: 'Hi Francia! I would like to book an excursion.',
+  es: '¡Hola Francia! Quiero reservar una excursión.',
+  fr: 'Bonjour Francia ! Je voudrais réserver une excursion.',
+  de: 'Hallo Francia! Ich möchte einen Ausflug buchen.',
 };
 
+// Francia's own names for two entries: the planner plans a week here, and the
+// review studio is a page of its own. Kept out of the editable translations
+// so the words stay this site's.
+const PLAN_LABEL: Record<Locale, string> = { en: 'Plan my week', es: 'Arma tu semana', fr: 'Ma semaine', de: 'Woche planen' };
+const REVIEW_LABEL: Record<Locale, string> = { en: 'Tell Francia', es: 'Cuéntale a Francia', fr: 'Racontez', de: 'Erzähl’s Francia' };
+
 const NavLabel: React.FC<{ item: NavItem; locale: Locale }> = ({ item, locale }) =>
-  item.id === 'nav.about' ? <>{ABOUT_LABEL[locale]}</> : <FormattedMessage id={item.id} defaultMessage={item.fallback} />;
+  item.id === 'nav.about' ? (
+    <>{ABOUT_LABEL[locale]}</>
+  ) : item.id === 'nav.plan' ? (
+    <>{PLAN_LABEL[locale]}</>
+  ) : item.id === 'nav.review' ? (
+    <>{REVIEW_LABEL[locale]}</>
+  ) : (
+    <FormattedMessage id={item.id} defaultMessage={item.fallback} />
+  );
 
 /** The phone menu: a full-screen index of the site, numbered like a contents page. */
 const MobileMenu: React.FC<{ onClose: () => void }> = ({ onClose }) => {
@@ -114,7 +129,7 @@ const MobileMenu: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                   className="flex items-baseline gap-4 py-3.5 text-ink no-underline"
                 >
                   <span className="w-7 font-condensed text-sm font-bold tracking-[0.14em] text-gold-dark">{String(index + 1).padStart(2, '0')}</span>
-                  <span className={`font-display text-[2.1rem] uppercase leading-none ${active ? 'text-mango-dark' : ''}`}>
+                  <span className={`font-display text-[2.1rem] leading-none ${active ? 'text-mango-dark' : ''}`}>
                     <NavLabel item={item} locale={locale} />
                   </span>
                   {item.to === '/cart' && <CartBadge className="ml-1 self-center" />}
@@ -223,8 +238,10 @@ const Header: React.FC = () => {
     );
   }
 
-  // Clear only at the top of the home page, over the hero photograph.
-  const overPhoto = location.pathname === '/' && !scrolled;
+  // Francia's home opens on coco paper, not on a photograph: the bar is clear
+  // at the top of the home page but its words stay cacao, never white.
+  const atTop = location.pathname === '/' && !scrolled;
+  const overPhoto = false;
   const linkTone = overPhoto ? 'text-white' : 'text-ink';
 
   return (
@@ -254,7 +271,7 @@ const Header: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="top-whatsapp-link"
-                  title="Chat with Tour Cana RD VIP on WhatsApp"
+                  title="WhatsApp"
                   onClick={() => playClickFx()}
                 >
                   <FaWhatsapp className="h-3.5 w-3.5 text-gold" /> {brandSettings.phoneNumber}
@@ -272,7 +289,7 @@ const Header: React.FC = () => {
 
         <div
           className={`transition-[transform,background-color,box-shadow] duration-300 ${
-            overPhoto ? 'bg-transparent' : 'bg-paper/[0.97] shadow-[0_1px_0_rgb(20_22_26/0.08),0_10px_30px_-20px_rgb(20_22_26/0.4)]'
+            atTop ? 'bg-transparent' : 'bg-paper/[0.97] shadow-[0_1px_0_rgb(43_29_23/0.08),0_10px_30px_-20px_rgb(43_29_23/0.4)]'
           } ${scrolled ? 'lg:-translate-y-9' : ''}`}
         >
           <div className="section-shell flex h-[4.5rem] items-center justify-between gap-4 lg:h-20">

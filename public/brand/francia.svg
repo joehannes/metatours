@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <title>Francia Tours</title>
+  <!-- Coco disc, a larimar sea, a flamboyán flower for a sun. -->
+  <circle cx="60" cy="60" r="58" fill="#FFF6E9"/>
+  <clipPath id="c"><circle cx="60" cy="60" r="54"/></clipPath>
+  <g clip-path="url(#c)">
+    <rect x="0" y="0" width="120" height="120" fill="#FCEBD3"/>
+    <path d="M0 74 C 20 66, 40 80, 60 72 S 100 66, 120 72 V120 H0Z" fill="#36A9C9"/>
+    <path d="M0 86 C 22 80, 42 92, 62 84 S 102 80, 120 86 V120 H0Z" fill="#1A86A8"/>
+    <g transform="translate(60 46)" fill="#E0432A">
+      <ellipse rx="9" ry="16" transform="rotate(0)  translate(0 -12)"/>
+      <ellipse rx="9" ry="16" transform="rotate(72) translate(0 -12)"/>
+      <ellipse rx="9" ry="16" transform="rotate(144) translate(0 -12)"/>
+      <ellipse rx="9" ry="16" transform="rotate(216) translate(0 -12)"/>
+      <ellipse rx="9" ry="16" transform="rotate(288) translate(0 -12)" fill="#F6DDB2"/>
+      <circle r="6" fill="#E9A23B"/>
+    </g>
+  </g>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="#2B1D17" stroke-width="4"/>
+</svg>
