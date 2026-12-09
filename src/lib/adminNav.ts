@@ -1,6 +1,6 @@
 import type { IconType } from 'react-icons';
 import { MdSettings, MdTour, MdLocalTaxi, MdDeleteOutline } from 'react-icons/md';
-import { FaBook, FaTiktok, FaShareAlt, FaRobot, FaMagic, FaQuoteRight, FaLanguage, FaCashRegister } from 'react-icons/fa';
+import { FaBook, FaTiktok, FaShareAlt, FaRobot, FaMagic, FaQuoteRight, FaLanguage, FaCashRegister, FaImages } from 'react-icons/fa';
 import { SITE_ADMIN_NAV } from '../config/siteAdmin';
 
 /**
@@ -45,6 +45,8 @@ export const ADMIN_NAV: AdminNavItem[] = [
   { section: 'social', icon: FaShareAlt, label: { en: 'Social', es: 'Redes', fr: 'Réseaux', de: 'Social' } },
   { section: 'aiSettings', icon: FaRobot, label: { en: 'AI', es: 'IA', fr: 'IA', de: 'KI' } },
   { section: 'aiBlogGen', icon: FaMagic, label: { en: 'Blog', es: 'Blog', fr: 'Blog', de: 'Blog' } },
+  // The shared picture pool the automatic articles draw on.
+  { section: 'imagePool', icon: FaImages, label: { en: 'Images', es: 'Imágenes', fr: 'Images', de: 'Bilder' } },
   // Pages only this site has (src/config/siteAdmin.ts — a per-branch file).
   ...SITE_ADMIN_NAV,
   // What the other pages deleted, to restore or delete for good.

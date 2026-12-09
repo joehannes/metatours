@@ -12,6 +12,9 @@ import StoryAdmin from '../components/admin/StoryAdmin';
 import AIAssistantAdmin from '../components/admin/AIAssistantAdmin';
 import AIBlogGenAdmin from '../components/admin/AIBlogGenAdmin';
 import TestimonialsAdmin from '../components/admin/TestimonialsAdmin';
+import ReviewArticlesAdmin from '../components/admin/ReviewArticlesAdmin';
+import BlogAutomationAdmin from '../components/admin/BlogAutomationAdmin';
+import ImagePoolAdmin from '../components/admin/ImagePoolAdmin';
 import AdminPasswordPanel from '../components/admin/AdminPasswordPanel';
 import PaymentSettingsPanel from '../components/admin/PaymentSettingsPanel';
 import ContactRequestsPanel from '../components/admin/ContactRequestsPanel';
@@ -444,6 +447,7 @@ const Admin: React.FC = () => {
         {activeSection === 'testimonials' && (
           <div className="rounded-3xl bg-paper p-6 shadow-lg border border-ink/15">
             <TestimonialsAdmin />
+            <ReviewArticlesAdmin />
           </div>
         )}
 
@@ -486,7 +490,15 @@ const Admin: React.FC = () => {
         {/* AI Blog Gen Section */}
         {activeSection === 'aiBlogGen' && (
           <div className="rounded-3xl bg-paper p-6 shadow-lg border border-ink/15">
+            <BlogAutomationAdmin />
             <AIBlogGenAdmin />
+          </div>
+        )}
+
+        {/* The shared pictures every automatic article draws on */}
+        {activeSection === 'imagePool' && (
+          <div className="rounded-3xl bg-paper p-6 shadow-lg border border-ink/15">
+            <ImagePoolAdmin />
           </div>
         )}
       </div>

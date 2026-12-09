@@ -38,6 +38,8 @@ const Policy = lazy(() => import('./pages/Policy'));
 const AdminDestinations = lazy(() => import('./pages/AdminDestinations'));
 const AdminLook = lazy(() => import('./pages/AdminLook'));
 const AdminTrash = lazy(() => import('./pages/AdminTrash'));
+// The guest review studio: talk, pick a voice, add photos, send.
+const Review = lazy(() => import('./pages/Review'));
 // The receipt shown when a guest comes back from Stripe, AZUL or CardNET.
 // Lazy like every other non-home route: nobody lands here first.
 const PaymentReturn = lazy(() => import('./components/PaymentReturn'));
@@ -93,6 +95,7 @@ const App = () => {
                 <Route path="/blog" element={<Blog />} />
                 <Route path="/details/:category/:id" element={<ServiceDetails />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/review" element={<Review />} />
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/payment/return" element={<PaymentReturn />} />
                 <Route path="/admin" element={<ProtectedRoute component={Admin} />} />

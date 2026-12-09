@@ -60,7 +60,7 @@ const join = (...parts: string[]) =>
     .replace(/\s+([.,;:!?])/g, '$1');
 
 /** PCM float samples at `from` Hz → 16-bit mono WAV at 16 kHz. */
-const encodeWav = (chunks: Float32Array[], from: number): Blob => {
+export const encodeWav = (chunks: Float32Array[], from: number): Blob => {
   const length = chunks.reduce((n, c) => n + c.length, 0);
   const merged = new Float32Array(length);
   let offset = 0;
@@ -100,7 +100,7 @@ const encodeWav = (chunks: Float32Array[], from: number): Blob => {
   return new Blob([view], { type: 'audio/wav' });
 };
 
-const blobToBase64 = (blob: Blob): Promise<string> =>
+export const blobToBase64 = (blob: Blob): Promise<string> =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onloadend = () => resolve(String(reader.result).split(',')[1] || '');

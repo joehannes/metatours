@@ -16,6 +16,7 @@ import {
 } from '../../services/testimonialService';
 import { useI18n } from '../../contexts/I18nContext';
 import { confirmAndTrash } from '../../lib/trash';
+import { reviewThumbnail } from '../../../shared/guestReview';
 
 /**
  * Reseñas — the panel that did not exist.
@@ -282,6 +283,39 @@ const TestimonialsAdmin: React.FC = () => {
                 />
               </div>
             </label>
+
+            {/* What the review studio kept beside the review itself. */}
+            {(t.transcript || t.tourTitle || t.style || (Array.isArray(t.media) && t.media.length > 0) || t.consent) && (
+              <details className="mt-4 rounded-2xl bg-paper-deep/50 p-4 text-sm">
+                <summary className="cursor-pointer font-bold text-ink-soft">
+                  Del estudio de reseñas
+                  {t.tourTitle ? ` · ${t.tourTitle}` : ''}
+                  {t.style ? ` · tono ${t.style}` : ''}
+                  {t.consent?.article ? ' · permite artículo' : ''}
+                  {t.consent?.media ? ' · permite fotos' : ''}
+                </summary>
+                {t.transcript && (
+                  <p className="mt-3 whitespace-pre-line text-ink-soft">
+                    <span className="mb-1 block text-xs font-bold uppercase tracking-[0.08em] text-ink-light">
+                      Lo que dijo
+                    </span>
+                    {t.transcript}
+                  </p>
+                )}
+                {Array.isArray(t.media) && t.media.length > 0 && (
+                  <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6">
+                    {t.media.map((item: { url: string; type: string }) => (
+                      <a key={item.url} href={item.url} target="_blank" rel="noreferrer" className="relative block aspect-square overflow-hidden rounded-lg bg-paper">
+                        <img src={reviewThumbnail(item.url, 200)} alt="" loading="lazy" className="h-full w-full object-cover" />
+                        {item.type === 'video' && (
+                          <span className="absolute bottom-1 left-1 rounded bg-ink/80 px-1 text-[10px] text-white">▶</span>
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </details>
+            )}
           </section>
         );
       })}
