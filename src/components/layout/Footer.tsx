@@ -27,14 +27,15 @@ const COPY = {
   cruisesAsk: { en: 'Hello! I would like information about cruises.', es: '¡Hola! Me gustaría información sobre cruceros.', fr: 'Bonjour ! Je voudrais des informations sur les croisières.', de: 'Hallo! Ich hätte gern Informationen zu Kreuzfahrten.' },
   visit: { en: 'Visit site', es: 'Visitar', fr: 'Visiter', de: 'Besuchen' },
   ask: { en: 'Ask us', es: 'Consultar', fr: 'Nous demander', de: 'Anfragen' },
-  tagline: { en: 'Don’t just get there, get there in style.', es: 'No solo llegues: llega con estilo.', fr: 'Ne vous contentez pas d’arriver : arrivez avec style.', de: 'Nicht einfach ankommen — stilvoll ankommen.' },
+  tagline: { en: 'Proudly Dominican. Allergic to small print.', es: 'Dominicana de corazón. Alérgica a la letra pequeña.', fr: 'Dominicaine de cœur. Allergique aux petits caractères.', de: 'Dominikanerin aus Überzeugung. Allergisch gegen Kleingedrucktes.' },
   services: { en: 'Our services', es: 'Servicios', fr: 'Nos services', de: 'Leistungen' },
   company: { en: 'Company', es: 'Empresa', fr: 'Entreprise', de: 'Unternehmen' },
   legal: { en: 'Legal', es: 'Legal', fr: 'Mentions', de: 'Rechtliches' },
   follow: { en: 'Follow us', es: 'Síguenos', fr: 'Suivez-nous', de: 'Folge uns' },
   tours: { en: 'Excursions', es: 'Excursiones', fr: 'Excursions', de: 'Ausflüge' },
   transfers: { en: 'Transfers', es: 'Traslados', fr: 'Transferts', de: 'Transfers' },
-  plan: { en: 'Plan my day', es: 'Planea mi día', fr: 'Planifier ma journée', de: 'Meinen Tag planen' },
+  plan: { en: 'Plan my week', es: 'Arma tu semana', fr: 'Ma semaine', de: 'Woche planen' },
+  parent: { en: 'Part of the Punta Cana Soy RD family', es: 'Parte de la familia Punta Cana Soy RD', fr: 'Membre de la famille Punta Cana Soy RD', de: 'Teil der Punta Cana Soy RD Familie' },
   about: { en: 'About us', es: 'Nosotros', fr: 'À propos', de: 'Über uns' },
   faq: { en: 'FAQ', es: 'Preguntas frecuentes', fr: 'FAQ', de: 'FAQ' },
   blog: { en: 'Blog', es: 'Blog', fr: 'Blog', de: 'Blog' },
@@ -42,6 +43,9 @@ const COPY = {
   payments: { en: 'We accept', es: 'Aceptamos', fr: 'Nous acceptons', de: 'Wir akzeptieren' },
   rights: { en: 'All rights reserved.', es: 'Todos los derechos reservados.', fr: 'Tous droits réservés.', de: 'Alle Rechte vorbehalten.' },
 };
+
+/** Francia Tours belongs to Punta Cana Soy RD; the footer says so and links there. */
+const PARENT_URL = 'https://puntacanasoyrd.com';
 
 const POLICY_FALLBACK = [
   { slug: 'privacy', title: { en: 'Privacy policy', es: 'Política de privacidad', fr: 'Politique de confidentialité', de: 'Datenschutz' } },
@@ -51,7 +55,7 @@ const POLICY_FALLBACK = [
 ];
 
 /**
- * The page ends in charcoal and gold. First, set apart by a rule of its own,
+ * The page ends in cacao and mamajuana gold. First, set apart by a rule of its own,
  * configured partner sites — hotels, flights, cruises — then the company: contact,
  * links, the legal pages, the channels it posts on and how guests can pay.
  */
@@ -183,8 +187,8 @@ const Footer = () => {
             </div>
 
             <div>
-              <h4 className={headClass}>{t(locale, COPY.follow)}</h4>
-              <ul className="space-y-3">
+              {accounts.length > 0 && <h4 className={headClass}>{t(locale, COPY.follow)}</h4>}
+              {accounts.length > 0 && <ul className="mb-8 space-y-3">
                 {accounts.map((account) => {
                   const Icon = SOCIAL_ICONS[account.platform];
                   return (
@@ -196,8 +200,8 @@ const Footer = () => {
                     </li>
                   );
                 })}
-              </ul>
-              <h4 className={`${headClass} mt-8`}>{t(locale, COPY.payments)}</h4>
+              </ul>}
+              <h4 className={headClass}>{t(locale, COPY.payments)}</h4>
               <div className="flex flex-wrap items-center gap-3 text-paper/80" aria-label={t(locale, COPY.payments)}>
                 <FaCcVisa className="h-7 w-7" title="Visa" />
                 <FaCcMastercard className="h-7 w-7" title="Mastercard" />
@@ -212,7 +216,12 @@ const Footer = () => {
           </div>
 
           <div id="footer-bar" className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm text-paper/55 sm:flex-row sm:items-center sm:justify-between">
-            <span>© {year} {brandSettings.brandName}. {t(locale, COPY.rights)}</span>
+            <span>
+              © {year} {brandSettings.brandName}. {t(locale, COPY.rights)}{' '}
+              <a href={PARENT_URL} target="_blank" rel="noopener" className="text-paper/70 underline decoration-gold/50 underline-offset-4 hover:text-mango-light">
+                {t(locale, COPY.parent)}
+              </a>
+            </span>
             <Link to="/admin" className="inline-flex items-center gap-1 text-sm font-medium text-paper/45 no-underline hover:text-mango-light">
               <MdAdminPanelSettings /> Admin
             </Link>
