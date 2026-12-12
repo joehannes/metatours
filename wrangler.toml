@@ -74,8 +74,13 @@ binding = "AI"
 # Automation and at the queue of guest reviews waiting to become articles.
 # Whether anything is due is decided there, not here: a tick with nothing due
 # costs one KV read. See worker/index.ts `scheduled`.
+#
+# Off for now: the Cloudflare account is on the Workers Free plan, whose 5 cron
+# triggers are all used by other sites, and a refused trigger fails the deploy.
+# Put "17 * * * *" back here once a slot is free or the account is on Workers
+# Paid; until then the payment sweep and blog automation don't run on a timer.
 [triggers]
-crons = ["17 * * * *"]
+crons = []
 
 # ==============================================================================
 # KV
