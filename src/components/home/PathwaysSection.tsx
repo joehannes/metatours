@@ -8,7 +8,6 @@ import { useI18n } from '../../contexts/I18nContext';
 import { useBrand } from '../../contexts/BrandContext';
 import { usePlanner } from '../../contexts/PlannerContext';
 import { generateWhatsAppMessage } from '../../utils/whatsapp';
-import { withSpanish } from '../../lib/waBilingual';
 import { playClickFx, playHoverFx } from '../../lib/soundEngine';
 
 /**
@@ -163,10 +162,7 @@ const PathwaysSection: React.FC = () => {
             onMouseEnter={() => playHoverFx()}
             onClick={() => {
               playClickFx();
-              window.open(generateWhatsAppMessage(
-                  brandSettings.phoneNumber,
-                  withSpanish(locale, copy.whatsappMessage, '¡Hola! Me gustaría armar un día de excursiones. ¿Qué me recomiendas?')
-                ), '_blank');
+              window.open(generateWhatsAppMessage(brandSettings.phoneNumber, copy.whatsappMessage), '_blank');
             }}
             className="btn-wa"
           >

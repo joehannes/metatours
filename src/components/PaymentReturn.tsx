@@ -5,7 +5,6 @@ import { useBrand } from '../contexts/BrandContext';
 import { useI18n } from '../contexts/I18nContext';
 import { localeText, LocaleTexts } from '../lib/localeText';
 import { generateWhatsAppMessage } from '../utils/whatsapp';
-import { bilingualMessage } from '../lib/waBilingual';
 import {
   getCheckoutResult,
   getBankPaymentResult,
@@ -409,20 +408,17 @@ const PaymentReturn: React.FC = () => {
 
   const cartHasItems = readCart().length > 0 && location.pathname !== '/cart';
   const why = result ? WHY[result.outcome === 'cancelled' ? 'cancelled' : result.outcome === 'error' ? 'error' : result.reason] ?? WHY.declined : WHY.error;
-  // In the guest's language, then again in Spanish for the operator.
   const helpUrl = generateWhatsAppMessage(
     brandSettings.phoneNumber,
-    bilingualMessage(locale, (lang) =>
-      [
-        localeText(lang, { en: 'Hello! My payment did not go through.', es: '¡Hola! Mi pago no se completó.', de: 'Hallo! Meine Zahlung ist nicht durchgegangen.', fr: 'Bonjour ! Mon paiement n’est pas passé.' }),
-        result?.tour ? `Tour: ${result.tour}` : '',
-        result?.amountTotal ? `Total: ${money(result.amountTotal, result.currency)}` : '',
-        result ? `(${localeText(lang, why.title)})` : '',
-        `Ref: ${result?.reference || paymentId || '—'}`,
-      ]
-        .filter(Boolean)
-        .join('\n')
-    )
+    [
+      L({ en: 'Hello! My payment did not go through.', es: '¡Hola! Mi pago no se completó.', de: 'Hallo! Meine Zahlung ist nicht durchgegangen.', fr: 'Bonjour ! Mon paiement n’est pas passé.' }),
+      result?.tour ? `Tour: ${result.tour}` : '',
+      result?.amountTotal ? `Total: ${money(result.amountTotal, result.currency)}` : '',
+      result ? `(${L(why.title)})` : '',
+      `Ref: ${result?.reference || paymentId || '—'}`,
+    ]
+      .filter(Boolean)
+      .join('\n')
   );
 
   const paid = state === 'done' && result?.outcome === 'paid';

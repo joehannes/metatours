@@ -4,8 +4,6 @@ import { useBrand } from '../contexts/BrandContext';
 import { generateWhatsAppMessage } from '../utils/whatsapp';
 import { playClickFx, playHoverFx } from '../lib/soundEngine';
 import { siteNames } from '../utils/brandText';
-import { useI18n } from '../contexts/I18nContext';
-import { bilingualText } from '../lib/waBilingual';
 
 interface FABWhatsAppProps {
   phoneNumber?: string;
@@ -15,22 +13,14 @@ interface FABWhatsAppProps {
 
 const FABWhatsApp: React.FC<FABWhatsAppProps> = ({ phoneNumber, message }) => {
   const { brandSettings } = useBrand();
-  const { locale } = useI18n();
   const effectivePhone = phoneNumber || brandSettings.phoneNumber;
   // "Los tours de …": the company's.
   const brandName = siteNames(brandSettings).brand;
 
   // Built from the configured brand rather than hardcoded, so renaming the
   // company in the admin panel renames it here too.
-  // In the guest's language, with the Spanish under it for the operator.
   const effectiveMessage =
-    message ||
-    bilingualText(locale, {
-      en: `Hi! I would like information about ${brandName}'s tours.`,
-      es: `¡Hola! Me gustaría información sobre los tours de ${brandName}.`,
-      fr: `Bonjour ! J’aimerais des informations sur les excursions de ${brandName}.`,
-      de: `Hallo! Ich hätte gern Infos zu den Touren von ${brandName}.`,
-    });
+    message || `Hola! Me gustaría información sobre los tours de ${brandName}.`;
 
   const button = useRef<HTMLButtonElement>(null);
 

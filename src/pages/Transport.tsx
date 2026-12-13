@@ -21,7 +21,6 @@ import PaymentDropdown from '../components/ui/PaymentDropdown';
 import AddToCartButton from '../components/cart/AddToCartButton';
 import { vehicleImage } from '../lib/vehicleImage';
 import { localeText } from '../lib/localeText';
-import { bilingualMessage } from '../lib/waBilingual';
 
 /**
  * Airport transfers — El Cortecito's own page.
@@ -229,14 +228,10 @@ const Transport: React.FC = () => {
   const selectedVehiclePhoto = selectedVehicle && !brokenImages[selectedVehicle.key] ? vehicleImage(selectedVehicle) : '';
   const when = `${departureDate}${departureTime ? ` ${departureTime}` : ''}`.trim();
 
-  /**
-   * The operator reads Spanish. Guests on the Spanish site write in Spanish;
-   * everyone else writes in English, with the same message in Spanish under it.
-   */
+  /** The operator reads Spanish; everyone else writes in English. */
   const buildWhatsAppMessage = useCallback(() => {
     if (!priceResult) return '';
-    return bilingualMessage(locale, (lang) => {
-    const es = lang === 'es';
+    const es = locale === 'es';
     const details = [
       `${es ? 'Desde' : 'From'}: ${priceResult.originLabel}`,
       ...(priceResult.originMunicipio ? [`${es ? 'Municipio origen' : 'Origin municipio'}: ${priceResult.originMunicipio}`] : []),
@@ -260,7 +255,6 @@ const Transport: React.FC = () => {
     details.push(`\n💰 ${es ? 'Total estimado' : 'Estimated total'}: USD ${priceResult.estimatedPrice}`);
 
     return `${es ? 'Hola, quiero reservar un traslado:' : "Hello, I'd like to book a transfer:"}\n\n${details.join('\n')}`;
-    });
   }, [priceResult, form, tripType, when, returnDate, returnTime, flightNumber, hotelName, streetAddress, notes, locale]);
 
   const handleBookNow = useCallback(() => {
@@ -271,8 +265,7 @@ const Transport: React.FC = () => {
 
   const handleChatOnWhatsApp = useCallback(() => {
     if (!waPhone) return;
-    const msg = bilingualMessage(locale, (lang) => {
-    const es = lang === 'es';
+    const es = locale === 'es';
     const details = [
       priceResult && `${es ? 'Desde' : 'From'}: ${priceResult.originLabel}`,
       priceResult && `${es ? 'Hasta' : 'To'}: ${priceResult.destinationLabel}`,
@@ -281,10 +274,9 @@ const Transport: React.FC = () => {
       hotelName && `Hotel: ${hotelName}`,
       departureDate && `${es ? 'Fecha' : 'Date'}: ${departureDate}`,
     ].filter(Boolean);
-    return es
+    const msg = es
       ? `Hola, estoy interesado/a en un traslado:\n\n${details.join('\n')}\n\nTengo una consulta. ¿Estás disponible?`
       : `Hi, I'm interested in a transfer:\n\n${details.join('\n')}\n\nI have a question — are you available?`;
-    });
     window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`, '_blank');
   }, [priceResult, vehicleLabel, form.passengers, hotelName, departureDate, locale, waPhone]);
 

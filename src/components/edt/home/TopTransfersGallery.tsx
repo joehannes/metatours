@@ -7,7 +7,6 @@ import { useI18n, type Locale } from '../../../contexts/I18nContext';
 import { useBrand } from '../../../contexts/BrandContext';
 import { getServiceSlug, Tour } from '../../../services/toursService';
 import { generateWhatsAppMessage } from '../../../utils/whatsapp';
-import { bilingualText } from '../../../lib/waBilingual';
 import { smallImage, useTransport } from '../../../edt/useTours';
 import { playClickFx } from '../../../lib/soundEngine';
 
@@ -58,7 +57,7 @@ const TransferCard: React.FC<{ service: Tour; locale: Locale; phone: string }> =
             <Link to={path} onClick={() => playClickFx()} className="grid h-11 w-11 place-items-center rounded-[3px] ring-1 ring-ink/15 transition hover:bg-ink hover:text-paper" aria-label={COPY.details[locale]} draggable={false}>
               <HiArrowRight className="h-5 w-5" />
             </Link>
-            <a href={generateWhatsAppMessage(phone, bilingualText(locale, COPY.ask, ` ${service.title}`))} target="_blank" rel="noopener noreferrer" className="btn-wa btn-sm" draggable={false} aria-label="WhatsApp">
+            <a href={generateWhatsAppMessage(phone, `${COPY.ask[locale]} ${service.title}`)} target="_blank" rel="noopener noreferrer" className="btn-wa btn-sm" draggable={false} aria-label="WhatsApp">
               <FaWhatsapp className="h-4 w-4" />
             </a>
           </div>

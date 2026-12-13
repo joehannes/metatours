@@ -8,7 +8,6 @@ import { summariseDescription } from '../../lib/cart';
 import { track } from '../../lib/activity';
 import { playClickFx } from '../../lib/soundEngine';
 import { generateWhatsAppMessage } from '../../utils/whatsapp';
-import { withSpanish } from '../../lib/waBilingual';
 import { PricingOption, Tour, perPersonTier } from '../../services/toursService';
 import AddToCartButton from '../cart/AddToCartButton';
 import PaymentDropdown from '../ui/PaymentDropdown';
@@ -101,7 +100,7 @@ const BookingPanel: React.FC<Props> = ({ service, detailsPath, locale }) => {
       priced ? `Precio: ${money(total)}${multi ? '' : ` (${persons} × ${money(rate.amount ?? 0)})`}` : `Precio: ${rate.price}`,
       '¿Me confirman la disponibilidad para ese día? ¡Gracias!',
     ].join('\n');
-    const url = generateWhatsAppMessage(brandSettings.phoneNumber, withSpanish(lang, english, spanish));
+    const url = generateWhatsAppMessage(brandSettings.phoneNumber, lang === 'es' ? spanish : `${english}\n\n${spanish}`);
     track('reserve', { method: 'whatsapp', title: service.title, date: date || undefined, persons, total, source: 'details', locale });
     if (url) window.open(url, '_blank');
   };

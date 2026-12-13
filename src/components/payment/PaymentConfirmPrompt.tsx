@@ -9,7 +9,6 @@ import { clearCart } from '../../lib/cart';
 import { shareToWhatsApp, usd } from '../../lib/cartSummary';
 import { getNotifyFlags } from '../../services/notifyService';
 import { generateWhatsAppMessage } from '../../utils/whatsapp';
-import { withSpanish } from '../../lib/waBilingual';
 import PrePayDetails, { PrePayState, prePayProblem } from './PrePayDetails';
 import { siteNames } from '../../utils/brandText';
 
@@ -149,15 +148,12 @@ const PaymentConfirmPrompt: React.FC<Props> = ({ attempt, onSnooze, onClose }) =
     .filter(Boolean)
     .join('\n');
 
-  const operatorLine = (outcome: AttemptOutcome, lang: string) =>
+  const operatorText = (outcome: AttemptOutcome) =>
     `${
       outcome === 'paid'
-        ? localeText(lang, { en: 'Hello! I just paid', es: '¡Hola! Acabo de pagar', de: 'Hallo! Ich habe gerade bezahlt', fr: 'Bonjour ! Je viens de payer' })
-        : localeText(lang, { en: 'Hello! I had a problem paying', es: '¡Hola! Tuve un problema al pagar', de: 'Hallo! Beim Bezahlen gab es ein Problem', fr: 'Bonjour ! J’ai eu un problème pour payer' })
-    } (${attempt.method === 'paypal' ? 'PayPal' : attempt.method === 'mio' ? 'MIO' : localeText(lang, { en: 'card', es: 'tarjeta', de: 'Karte', fr: 'carte' })}):`;
-  // The opening line in the guest's language and in Spanish; the order lines once.
-  const operatorText = (outcome: AttemptOutcome) =>
-    `${withSpanish(locale, operatorLine(outcome, locale), operatorLine(outcome, 'es'))}\n${summary}${details.name ? `\n${details.name}` : ''}`;
+        ? localeText(locale, { en: 'Hello! I just paid', es: '¡Hola! Acabo de pagar', de: 'Hallo! Ich habe gerade bezahlt', fr: 'Bonjour ! Je viens de payer' })
+        : localeText(locale, { en: 'Hello! I had a problem paying', es: '¡Hola! Tuve un problema al pagar', de: 'Hallo! Beim Bezahlen gab es ein Problem', fr: 'Bonjour ! J’ai eu un problème pour payer' })
+    } (${attempt.method === 'paypal' ? 'PayPal' : attempt.method === 'mio' ? 'MIO' : localeText(locale, { en: 'card', es: 'tarjeta', de: 'Karte', fr: 'carte' })}):\n${summary}${details.name ? `\n${details.name}` : ''}`;
   const chatUrl = generateWhatsAppMessage(brandSettings.phoneNumber, operatorText(answered === 'problem' ? 'problem' : 'paid'));
 
   const how = [

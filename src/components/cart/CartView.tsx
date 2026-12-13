@@ -28,7 +28,6 @@ import { getPaymentsReady, PaymentsReady } from '../../services/paymentService';
 import { submitContactRequest } from '../../services/contactRequestService';
 import { getPaymentMethodStates } from '../../utils/paymentMethods';
 import { generateWhatsAppMessage } from '../../utils/whatsapp';
-import { bilingualMessage, bilingualText } from '../../lib/waBilingual';
 import PaymentDropdown from '../ui/PaymentDropdown';
 import PrePayDetails, { initialPrePay, PrePayState, prePayProblem } from '../payment/PrePayDetails';
 import { siteNames } from '../../utils/brandText';
@@ -155,22 +154,15 @@ const CartView: React.FC<{ locale: string }> = ({ locale }) => {
   const cartText = (intro: string) =>
     buildCartText(items, locale, { intro, brandName: siteNames(brandSettings).name, phone, guestName: details.name.trim() });
 
-  // The booking in the guest's language, then again in Spanish for the operator.
   const reserveUrl = generateWhatsAppMessage(
     phone,
-    bilingualMessage(locale, (lang) =>
-      buildCartText(items, lang, {
-        intro:
-          localeText(lang, {
-            en: 'Hello! I would like to book these:',
-            es: '¡Hola! Me gustaría reservar esto:',
-            de: 'Hallo! Ich möchte Folgendes buchen:',
-            fr: 'Bonjour ! J’aimerais réserver ceci :',
-          }) + '\n',
-        brandName: siteNames(brandSettings).name,
-        phone,
-        guestName: details.name.trim(),
-      })
+    cartText(
+      L({
+        en: 'Hello! I would like to book these:',
+        es: '¡Hola! Me gustaría reservar esto:',
+        de: 'Hallo! Ich möchte Folgendes buchen:',
+        fr: 'Bonjour ! J’aimerais réserver ceci :',
+      }) + '\n'
     )
   );
 
@@ -704,7 +696,7 @@ const CartView: React.FC<{ locale: string }> = ({ locale }) => {
             {brandSettings.contactName && <div className="text-ink-soft">{brandSettings.contactName}</div>}
             {phone && (
               <div className="mt-3 flex flex-wrap gap-2">
-                <a href={generateWhatsAppMessage(phone, bilingualText(locale, { en: 'Hello! A question about my cart:', es: '¡Hola! Una pregunta sobre mi carrito:', de: 'Hallo! Eine Frage zu meinem Warenkorb:', fr: 'Bonjour ! Une question sur mon panier :' }))} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-jungle px-3 py-1.5 text-xs font-bold text-paper">
+                <a href={generateWhatsAppMessage(phone, L({ en: 'Hello! A question about my cart:', es: '¡Hola! Una pregunta sobre mi carrito:', de: 'Hallo! Eine Frage zu meinem Warenkorb:', fr: 'Bonjour ! Une question sur mon panier :' }))} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-jungle px-3 py-1.5 text-xs font-bold text-paper">
                   <FaWhatsapp /> WhatsApp
                 </a>
                 <a href={telHref} className="inline-flex items-center gap-1.5 rounded-full border border-ink/20 px-3 py-1.5 text-xs font-bold text-ink">
