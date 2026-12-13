@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useMap } from '../contexts/MapContext';
 import { useI18n } from '../contexts/I18nContext';
+import { useBrand } from '../contexts/BrandContext';
+import { googlePlaceDetails, googleSuggestions, type GooglePlaceSuggestion } from '../lib/googleMaps';
 
 interface Suggestion {
   placeId: string;
@@ -8,6 +10,8 @@ interface Suggestion {
   address: string;
   lat: number;
   lng: number;
+  /** Set for a Google result; its address and position come when it is picked. */
+  google?: GooglePlaceSuggestion;
 }
 
 interface PlaceAutocompleteProps {
@@ -41,49 +45,8 @@ const PlaceAutocomplete: React.FC<PlaceAutocompleteProps> = ({
   }, [value]);
 
   const { locale } = useI18n();
-
-  const fetchGoogleSuggestions = async (query: string): Promise<Suggestion[]> => {
-    const key = import.meta.env.VITE_GOOGLE_PLACES_API_KEY;
-    if (!key) return [];
-
-    try {
-      const endpoint = 'https://maps.googleapis.com/maps/api/place/autocomplete/json';
-      const params = new URLSearchParams({ input: query, key, language: locale, components: 'country:do', types: 'geocode' });
-      const resp = await fetch(`${endpoint}?${params}`);
-      if (!resp.ok) throw new Error('Google Places autocomplete failed');
-      const body = await resp.json();
-      if (!body.predictions || body.predictions.length === 0) return [];
-
-      const results: Suggestion[] = [];
-      const detailEndpoint = 'https://maps.googleapis.com/maps/api/place/details/json';
-      const preds = body.predictions.slice(0, 6);
-      await Promise.all(
-        preds.map(async (p: any) => {
-          try {
-            const detailParams = new URLSearchParams({ place_id: p.place_id, key, language: locale, fields: 'geometry,name,formatted_address' });
-            const dresp = await fetch(`${detailEndpoint}?${detailParams}`);
-            if (!dresp.ok) return;
-            const dbody = await dresp.json();
-            const loc = dbody.result?.geometry?.location;
-            results.push({
-              placeId: p.place_id,
-              description: p.description,
-              address: dbody.result?.formatted_address || p.description,
-              lat: loc?.lat || 0,
-              lng: loc?.lng || 0,
-            });
-          } catch (e) {
-            /* ignore individual detail errors */
-          }
-        })
-      );
-
-      return results;
-    } catch (err) {
-      console.warn('Google Places error:', err);
-      return [];
-    }
-  };
+  const { brandSettings } = useBrand();
+  const googleKey = brandSettings.googleMapsEnabled ? (brandSettings.googleMapsApiKey ?? '').trim() : '';
 
   const fetchSuggestions = async (query: string) => {
     if (query.length < 3) {
@@ -101,10 +64,22 @@ const PlaceAutocomplete: React.FC<PlaceAutocompleteProps> = ({
     setLoading(true);
 
     try {
-      const googleKey = import.meta.env.VITE_GOOGLE_PLACES_API_KEY;
       let results: Suggestion[] = [];
       if (googleKey) {
-        results = await fetchGoogleSuggestions(query);
+        try {
+          const google = await googleSuggestions(googleKey, query, locale);
+          if (controller.signal.aborted) return;
+          results = google.map((item) => ({
+            placeId: item.placeId,
+            description: item.description,
+            address: item.description,
+            lat: 0,
+            lng: 0,
+            google: item,
+          }));
+        } catch (err) {
+          console.warn('Google Maps search failed; using OpenStreetMap:', err);
+        }
       }
 
       if ((!results || results.length === 0) && query.length >= 3) {
@@ -157,10 +132,24 @@ const PlaceAutocomplete: React.FC<PlaceAutocompleteProps> = ({
     timeoutRef.current = setTimeout(() => fetchSuggestions(text), 400);
   };
 
-  const handleSelect = (suggestion: Suggestion) => {
+  const handleSelect = async (suggestion: Suggestion) => {
     setInputValue(suggestion.description);
     setShowSuggestions(false);
     setSuggestions([]);
+    if (suggestion.google) {
+      setLoading(true);
+      try {
+        const place = await googlePlaceDetails(suggestion.google);
+        onPlaceSelect({ placeId: place.placeId, address: place.address, lat: place.lat, lng: place.lng });
+      } catch (err) {
+        console.warn('Google place details failed:', err);
+        // The name is still useful to the team, even without a position.
+        onPlaceSelect({ placeId: suggestion.placeId, address: suggestion.description, lat: 0, lng: 0 });
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
     onPlaceSelect({
       placeId: suggestion.placeId,
       address: suggestion.address,
@@ -228,6 +217,9 @@ const PlaceAutocomplete: React.FC<PlaceAutocompleteProps> = ({
               </div>
             </li>
           ))}
+          {suggestions.some((s) => s.google) && (
+            <li className="px-4 py-1.5 text-right text-[0.7rem] text-ink-light">Google Maps</li>
+          )}
         </ul>
       )}
 
