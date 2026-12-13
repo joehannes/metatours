@@ -6,7 +6,6 @@ import TestimonialForm from './TestimonialForm';
 import { getAverageRating, getPublishedTestimonials, submitTestimonial, TestimonialRecord } from '../services/testimonialService';
 import type { Locale } from '../contexts/I18nContext';
 import AutoScrollGallery from './edt/AutoScrollGallery';
-import { useLocation } from 'react-router-dom';
 
 interface TestimonialDisplayProps {
   locale: string;
@@ -85,12 +84,6 @@ const TestimonialDisplay: React.FC<TestimonialDisplayProps> = ({ locale: rawLoca
     getPublishedTestimonials().then(setTestimonials);
   }, []);
 
-  // "Leave a review" in the bar and the hero lands here as /#reviews: open the form.
-  const location = useLocation();
-  useEffect(() => {
-    if (location.hash === '#reviews') setWriting(true);
-  }, [location.hash, location.key]);
-
   /**
    * Send the review, THEN show it: nothing goes on screen until the server
    * has said it kept it.
@@ -113,7 +106,7 @@ const TestimonialDisplay: React.FC<TestimonialDisplayProps> = ({ locale: rawLoca
   const average = getAverageRating(testimonials);
 
   return (
-    <section ref={region} id="reviews" className="scroll-mt-28 home-section bay-section relative overflow-hidden py-20 sm:py-28" aria-label={COPY.label[locale]}>
+    <section ref={region} className="home-section bay-section relative overflow-hidden py-20 sm:py-28" aria-label={COPY.label[locale]}>
       <div className="section-shell mb-12 grid gap-8 lg:grid-cols-[1.3fr,1fr] lg:items-end">
         <div>
           <span className="kicker">{COPY.kicker[locale]}</span>

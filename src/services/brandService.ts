@@ -113,21 +113,6 @@ export interface BrandSettings {
    * is rendered as a <video> or <img> and sized / rounded with CSS only.
    */
   brandIconType?: 'static' | 'animated';
-  /**
-   * Where "Leave a review" sends guests: a Google "write a review" link, a
-   * Tripadvisor page, anything. Unset falls back to the Tripadvisor account in
-   * the social links, then to the site's own review form.
-   */
-  reviewUrl?: string;
-  /**
-   * Google Maps for the transfer page's pickup and drop-off search. Off, or
-   * on without a key, keeps the free OpenStreetMap search. The key is a
-   * browser key (Maps JavaScript API + Places API (New)); it is public by
-   * nature, so it belongs here and should be restricted to the site's domain
-   * in the Google Cloud console.
-   */
-  googleMapsEnabled?: boolean;
-  googleMapsApiKey?: string;
 }
 
 export type BrandNameCase = 'upper' | 'asis';
@@ -254,9 +239,6 @@ const normalizeBrandSettings = (input: Partial<BrandSettings> | null | undefined
   ...(Number.isFinite(Number(input?.navbarLogoScale)) && Number(input?.navbarLogoScale) > 0 ? { navbarLogoScale: Math.min(2, Math.max(0.75, Number(input?.navbarLogoScale))) } : {}),
   ...(Number.isFinite(Number(input?.logoCorners)) ? { logoCorners: Math.min(100, Math.max(0, Math.round(Number(input?.logoCorners)))) } : {}),
   ...(input?.brandIconType === 'animated' || input?.brandIconType === 'static' ? { brandIconType: input.brandIconType } : {}),
-  ...(typeof input?.reviewUrl === 'string' ? { reviewUrl: input.reviewUrl.trim() } : {}),
-  ...(typeof input?.googleMapsEnabled === 'boolean' ? { googleMapsEnabled: input.googleMapsEnabled } : {}),
-  ...(typeof input?.googleMapsApiKey === 'string' ? { googleMapsApiKey: input.googleMapsApiKey.trim() } : {}),
 });
 
 export const getBrandSettings = async (): Promise<BrandSettings> => {

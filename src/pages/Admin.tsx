@@ -319,21 +319,6 @@ const Admin: React.FC = () => {
                     cancelaciones). Vacío: se usa el de la página de contacto guardada.
                   </span>
                 </label>
-                <label className="grid gap-1 text-sm font-semibold text-ink-soft md:col-span-2">
-                  Enlace para reseñas
-                  <input
-                    type="url"
-                    value={brandSettings.reviewUrl ?? ''}
-                    onChange={(event) => setBrandSettings({ ...brandSettings, reviewUrl: event.target.value })}
-                    placeholder="https://g.page/r/…/review"
-                    className="rounded-2xl border border-ink/15 px-4 py-3 font-normal text-ink"
-                  />
-                  <span className="text-xs font-normal">
-                    El botón «Deja tu reseña» de la portada y de la barra superior lleva aquí. Lo mejor es el enlace
-                    «Pedir reseñas» de tu Perfil de Empresa de Google. Vacío: se usa tu cuenta de Tripadvisor (Redes
-                    sociales) o, si no hay, el formulario de opiniones de la página.
-                  </span>
-                </label>
                 <label className="grid gap-1 text-sm font-semibold text-ink-soft">
                   Sitio aliado para hoteles
                   <input
@@ -419,7 +404,6 @@ const Admin: React.FC = () => {
                   {brandSettings.namePreference === 'contact' ? 'el de la persona de contacto' : 'el del negocio'}
                 </p>
                 <p><strong>Correo:</strong> {brandSettings.contactEmail || 'el de la página de contacto'}</p>
-                <p><strong>Reseñas:</strong> {brandSettings.reviewUrl || 'Tripadvisor o el formulario de la página'}</p>
                 <p><strong>PayPal:</strong> {brandSettings.paypalMeLink}</p>
                 <button onClick={() => setEditingBrand(true)} className="mt-4 rounded-full bg-lagoon-dark px-5 py-2 font-semibold text-white">
                   Editar datos del negocio
