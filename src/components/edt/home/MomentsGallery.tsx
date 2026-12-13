@@ -116,10 +116,10 @@ const COPY = {
   title1: { en: 'Moments', es: 'Momentos', fr: 'Des moments', de: 'Momente' },
   title2: { en: 'from the island', es: 'de la isla', fr: 'de l’île', de: 'von der Insel' },
   text: {
-    en: 'No stock photos, no filters on reality: this is what a day with us looks like. Hover to slow the reels down and steer them; tap a photo to see it big.',
-    es: 'Sin fotos de banco ni filtros: así se ve un día con nosotros. Pasa el ratón para frenar las cintas y guiarlas; toca una foto para verla en grande.',
-    fr: 'Pas de photos de banque d’images : voici à quoi ressemble une journée avec nous. Survolez pour ralentir le défilement et le piloter ; touchez une photo pour l’agrandir.',
-    de: 'Keine Stockfotos, keine Filter: So sieht ein Tag mit uns aus. Mit der Maus verlangsamen und lenken; ein Foto antippen, um es groß zu sehen.',
+    en: 'Buggies in the mud, starfish in the shallows, merengue in the old town. Hover to slow the reels down and steer them; tap a photo to see it big.',
+    es: 'Buggies en el barro, estrellas de mar en la orilla, merengue en la Zona Colonial. Pasa el ratón para frenar las cintas y guiarlas; toca una foto para verla en grande.',
+    fr: 'Des buggys dans la boue, des étoiles de mer dans l’eau claire, du merengue dans la vieille ville. Survolez pour ralentir le défilement et le piloter ; touchez une photo pour l’agrandir.',
+    de: 'Buggys im Schlamm, Seesterne im flachen Wasser, Merengue in der Altstadt. Mit der Maus verlangsamen und lenken; ein Foto antippen, um es groß zu sehen.',
   },
   label: { en: 'Photo gallery', es: 'Galería de fotos', fr: 'Galerie photo', de: 'Fotogalerie' },
   rows: [

@@ -1,13 +1,13 @@
 {
-  "storyTitle": "Ready for your perfect day in paradise?",
-  "storyTagline": "Tell us the day, the group and the vibe — we’ll handle the rest, from hotel pickup to the last sunset.",
+  "storyTitle": "The buffet will still be there when you get back.",
+  "storyTagline": "Tell Francia the days, the group and the mood. You get a plan for the week, pickup times included, and the pool days stay yours.",
   "elements": [
     {
       "id": "edt-1",
       "type": "title",
       "order": 0,
       "content": {
-        "title": "Ride into the tropical wild"
+        "title": "Mud on purpose"
       }
     },
     {
@@ -31,7 +31,7 @@
       "type": "title",
       "order": 3,
       "content": {
-        "title": "Open water, open bar"
+        "title": "Starfish, sand and a cold drink"
       }
     },
     {
@@ -55,7 +55,7 @@
       "type": "title",
       "order": 6,
       "content": {
-        "title": "Five centuries in one day"
+        "title": "The oldest city in the Americas, in one day"
       }
     },
     {
@@ -81,7 +81,7 @@
       "content": {
         "buttons": [
           {
-            "text": "Plan my day",
+            "text": "Build my week",
             "link": "/plan"
           }
         ]

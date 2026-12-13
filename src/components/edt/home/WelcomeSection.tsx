@@ -12,13 +12,15 @@ import { playClickFx } from '../../../lib/soundEngine';
 type L = Record<Locale, string>;
 
 const COPY = {
-  kicker: { en: 'Welcome', es: 'Bienvenidos', fr: 'Bienvenue', de: 'Willkommen' },
-  since: { en: 'Since', es: 'Desde', fr: 'Depuis', de: 'Seit' },
-  vision: { en: 'Our vision', es: 'Nuestra visión', fr: 'Notre vision', de: 'Unsere Vision' },
-  mission: { en: 'Our mission', es: 'Nuestra misión', fr: 'Notre mission', de: 'Unsere Mission' },
-  more: { en: 'About us', es: 'Sobre nosotros', fr: 'À propos', de: 'Über uns' },
-  chapter: { en: 'Chapter', es: 'Capítulo', fr: 'Chapitre', de: 'Kapitel' },
+  kicker: { en: 'A note from Francia', es: 'Una nota de Francia', fr: 'Un mot de Francia', de: 'Ein Zettel von Francia' },
+  howPlan: { en: 'How I plan', es: 'Cómo planeo', fr: 'Comment je m’organise', de: 'So plane ich' },
+  wont: { en: 'What I won’t do', es: 'Lo que no hago', fr: 'Ce que je ne fais pas', de: 'Was ich nicht mache' },
+  more: { en: 'More about Francia', es: 'Más sobre Francia', fr: 'En savoir plus sur Francia', de: 'Mehr über Francia' },
+  chapter: { en: 'Day idea', es: 'Idea de día', fr: 'Idée de journée', de: 'Tagesidee' },
   tours: { en: 'Find your day', es: 'Encuentra tu día', fr: 'Trouvez votre journée', de: 'Finde deinen Tag' },
+  captionA: { en: 'Day off, done right', es: 'Día libre, bien aprovechado', fr: 'Un jour de congé réussi', de: 'Freier Tag, gut genutzt' },
+  captionB: { en: 'Wish you were here', es: 'Ojalá estuvieras aquí', fr: 'Vous devriez être là', de: 'Schade, dass du nicht hier bist' },
+  sign: { en: '— Francia', es: '— Francia', fr: '— Francia', de: '— Francia' },
 };
 
 /** One chapter of the story: a big photograph drifting against its words. */
@@ -52,7 +54,7 @@ const Chapter: React.FC<{ section: JourneySection; index: number; locale: Locale
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <span className="kicker">{COPY.chapter[locale]} {String(index + 1).padStart(2, '0')}</span>
+        <span className="day-idea">{COPY.chapter[locale]} {String(index + 1).padStart(2, '0')}</span>
         <h3 className="display-md mt-4">{section.title}</h3>
         <div className="lede mt-5">
           <MarkdownRenderer content={section.description} />
@@ -63,8 +65,9 @@ const Chapter: React.FC<{ section: JourneySection; index: number; locale: Locale
 };
 
 /**
- * The welcome: who the company is (founded 2015, vision, mission), then the
- * day itself in three chapters from the story the admin edits under Home.
+ * The welcome: a handwritten note from Francia (the About copy) taped next to
+ * two polaroids, how she plans and what she won't do as luggage tags, then
+ * three day ideas from the story the admin edits under Home.
  */
 const WelcomeSection: React.FC = () => {
   const { locale } = useI18n();
@@ -86,7 +89,7 @@ const WelcomeSection: React.FC = () => {
   return (
     <section id="welcome" className="home-section band band-ivory overflow-hidden">
       <div className="section-shell">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+        <div className="grid gap-14 lg:grid-cols-12 lg:items-center">
           <motion.div
             className="lg:col-span-6"
             initial={reduced ? false : { opacity: 0, y: 30 }}
@@ -95,55 +98,63 @@ const WelcomeSection: React.FC = () => {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="kicker">{COPY.kicker[locale]}</span>
-            <h2 className="display-lg mt-4">{about?.title ?? ' '}</h2>
+            <h2 className="display-lg mt-4">{about?.title ?? ' '}</h2>
             {about && (
-              <>
-                <p className="mt-6 text-xl font-medium leading-relaxed text-ink">{about.intro}</p>
-                <div className="lede mt-5">
+              <div className="note-card mt-10">
+                <span className="tape" aria-hidden="true" />
+                <p className="text-lg font-semibold leading-relaxed text-ink">{about.intro}</p>
+                <div className="mt-4 leading-[2rem] text-ink-soft">
                   <MarkdownRenderer content={about.body} />
                 </div>
-                <Link to="/about" onClick={() => playClickFx()} className="link-rule mt-8">
+                <span className="note-sign">{COPY.sign[locale]}</span>
+                <Link to="/about" onClick={() => playClickFx()} className="link-rule mt-6">
                   {COPY.more[locale]} <HiArrowRight className="h-4 w-4" />
                 </Link>
-              </>
+              </div>
             )}
           </motion.div>
 
-          <div className="relative lg:col-span-6">
-            <div className="welcome-stack">
-              <div className="welcome-photo welcome-photo-a photo-graded">
-                <img src={smallImage('/imgs/edt/gallery/beach-walk.webp')} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-              </div>
-              <div className="welcome-photo welcome-photo-b photo-graded gold-frame">
-                <img src={smallImage('/imgs/edt/tours/catalina-island-tour/1.webp')} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-              </div>
-              <div className="welcome-seal" aria-hidden="true">
-                <span className="font-condensed text-[0.7rem] font-bold uppercase tracking-[0.24em] text-gold-dark">{COPY.since[locale]}</span>
-                <span className="font-display text-4xl leading-none text-ink">{about?.founded ?? 2015}</span>
-              </div>
+          <div className="relative lg:col-span-6" aria-hidden="true">
+            <div className="relative mx-auto max-w-lg pb-10 pt-4 lg:max-w-none">
+              <figure className="polaroid w-[78%]" style={{ ['--tilt' as string]: '-3deg' }}>
+                <div className="polaroid-photo aspect-[4/5]">
+                  <img src={smallImage('/imgs/edt/gallery/beach-walk.webp')} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                </div>
+                <figcaption className="polaroid-caption">{COPY.captionA[locale]}</figcaption>
+              </figure>
+              <figure className="polaroid absolute bottom-0 right-0 w-[52%]" style={{ ['--tilt' as string]: '5deg' }}>
+                <span className="tape tape-mango" style={{ top: '-0.7rem', left: '30%', transform: 'rotate(-8deg)' }} />
+                <div className="polaroid-photo aspect-square">
+                  <img src={smallImage('/imgs/edt/tours/catalina-island-tour/1.webp')} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                </div>
+                <figcaption className="polaroid-caption">{COPY.captionB[locale]}</figcaption>
+              </figure>
+              <span className="stamp absolute right-[8%] top-0 hidden sm:inline-grid">
+                <span className="stamp-inner">
+                  <span className="font-display text-lg font-extrabold leading-none">Soy RD</span>
+                  <span className="text-[0.6rem] font-bold uppercase tracking-[0.18em]">Punta Cana</span>
+                </span>
+              </span>
             </div>
           </div>
         </div>
 
         {about && (
-          <div className="mt-16 grid gap-5 md:grid-cols-2">
+          <div className="tag-row mt-16">
             {[
-              { title: COPY.vision[locale], text: about.vision },
-              { title: COPY.mission[locale], text: about.mission },
+              { title: COPY.howPlan[locale], text: about.vision },
+              { title: COPY.wont[locale], text: about.mission },
             ].map((item, index) => (
               <motion.div
                 key={item.title}
-                className="vm-card"
+                className="luggage-tag"
                 initial={reduced ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
               >
-                <span className="font-display text-5xl leading-none text-mango">{String(index + 1).padStart(2, '0')}</span>
-                <div>
-                  <h3 className="font-display text-2xl uppercase">{item.title}</h3>
-                  <p className="mt-2 leading-relaxed text-ink-soft">{item.text}</p>
-                </div>
+                <h3 className="luggage-tag-title">{item.title}</h3>
+                <p className="luggage-tag-text">{item.text}</p>
               </motion.div>
             ))}
           </div>

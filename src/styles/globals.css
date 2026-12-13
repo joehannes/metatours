@@ -3304,3 +3304,215 @@ h1, h2, h3, h4, h5, h6, .font-lobster {
   .door, .door-arrow, .studio-choice, .wristband > span { transition: none; }
   .rec-dot { animation: none; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   FRANCIA, PART TWO — the pieces that still read as the site this was copied
+   from (outlined headlines, photo-band page headers, the "since" seal, the
+   vision/mission cards) re-cut as Francia's own: postcards, a handwritten
+   note pinned with tape, luggage tags and a stamped page header.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Outlined words were the old brochure's signature. Here the second half of
+   a headline is larimar with a hand-drawn underline instead. */
+.hl-outline,
+.hl-outline-ink {
+  position: relative;
+  color: var(--lagoon-dark);
+  -webkit-text-stroke: 0;
+}
+.hl-outline::after,
+.hl-outline-ink::after {
+  content: '';
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: -0.1em;
+  height: 0.2em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 C 40 2, 80 11, 120 5 S 180 3, 198 7' fill='none' stroke='%2336A9C9' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+.text-white .hl-outline,
+.text-white .hl-outline-ink,
+.bg-ink .hl-outline,
+.bg-ink .hl-outline-ink { color: var(--lagoon-light); }
+
+/* ── The postcard page header ──────────────────────────────────────────── */
+
+.postcard-head {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 92% -10%, var(--sky-light) 0 18rem, transparent 18.1rem),
+    radial-gradient(circle at -6% 110%, var(--mango-light) 0 10rem, transparent 10.1rem),
+    var(--paper);
+}
+.postcard-head-lagoon { background: radial-gradient(circle at 92% -10%, var(--lagoon-light) 0 18rem, transparent 18.1rem), radial-gradient(circle at -6% 110%, var(--sky-light) 0 10rem, transparent 10.1rem), var(--paper); }
+.postcard-head-mango { background: radial-gradient(circle at 92% -10%, var(--mango-light) 0 18rem, transparent 18.1rem), radial-gradient(circle at -6% 110%, var(--hibiscus-light) 0 10rem, transparent 10.1rem), var(--paper); }
+
+.polaroid {
+  display: block;
+  border-radius: 1.1rem;
+  background: var(--card);
+  padding: 0.6rem 0.6rem 0.9rem;
+  box-shadow: 0 2px 0 rgb(43 29 23 / 0.1), 0 26px 44px -26px rgb(43 29 23 / 0.6);
+  transform: rotate(var(--tilt, 2.5deg));
+  transition: transform 0.5s var(--ease-out);
+}
+.polaroid:hover { transform: rotate(0deg); }
+.polaroid > .polaroid-photo {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--paper-deep);
+}
+.polaroid-caption {
+  display: block;
+  margin-top: 0.55rem;
+  padding: 0 0.3rem;
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+/* A strip of washi tape holding something to the page. */
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 6.5rem;
+  height: 1.6rem;
+  background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.45) 0 6px, transparent 6px 12px), rgb(54 169 201 / 0.55);
+  box-shadow: 0 1px 2px rgb(43 29 23 / 0.15);
+}
+.tape-mango { background: repeating-linear-gradient(45deg, rgb(255 255 255 / 0.45) 0 6px, transparent 6px 12px), rgb(233 162 59 / 0.6); }
+
+/* A postage stamp: perforated edge, a word and a small picture. */
+.stamp {
+  place-items: center;
+  width: 6.2rem;
+  height: 7rem;
+  padding: 0.45rem;
+  background: var(--card);
+  -webkit-mask: radial-gradient(circle 0.32rem at 0.32rem 0.32rem, transparent 98%, #000) -0.32rem -0.32rem / 0.82rem 0.82rem;
+  mask: radial-gradient(circle 0.32rem at 0.32rem 0.32rem, transparent 98%, #000) -0.32rem -0.32rem / 0.82rem 0.82rem;
+  filter: drop-shadow(0 6px 10px rgb(43 29 23 / 0.25));
+  transform: rotate(-6deg);
+}
+.stamp-inner {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--hibiscus);
+  border-radius: 0.2rem;
+  text-align: center;
+  color: var(--hibiscus-dark);
+}
+
+/* ── Francia's note: lined paper, pinned with tape ─────────────────────── */
+
+.note-card {
+  position: relative;
+  border-radius: 0.35rem;
+  padding: 2.2rem 1.6rem 1.8rem;
+  background:
+    linear-gradient(90deg, transparent 2.4rem, rgb(224 67 42 / 0.25) 2.4rem 2.5rem, transparent 2.5rem),
+    repeating-linear-gradient(180deg, transparent 0 1.95rem, rgb(26 134 168 / 0.13) 1.95rem 2rem),
+    #fffdf7;
+  box-shadow: 0 2px 0 rgb(43 29 23 / 0.08), 0 30px 50px -32px rgb(43 29 23 / 0.6);
+  transform: rotate(-1deg);
+}
+@media (min-width: 640px) { .note-card { padding: 2.4rem 2.2rem 2rem 3.4rem; } }
+.note-card > .tape { top: -0.75rem; left: 50%; margin-left: -3.25rem; transform: rotate(-3deg); }
+.note-sign {
+  display: block;
+  margin-top: 1.2rem;
+  font-family: var(--hand);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--hibiscus-dark);
+}
+
+/* ── House rules: luggage tags on a string ─────────────────────────────── */
+
+.tag-row {
+  display: grid;
+  gap: 1.1rem;
+}
+@media (min-width: 640px) { .tag-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .tag-row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tag-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.luggage-tag {
+  position: relative;
+  border-radius: 0.6rem 1.4rem 1.4rem 0.6rem;
+  padding: 1.25rem 1.2rem 1.3rem 2.6rem;
+  background: var(--card);
+  box-shadow: 0 4px 0 rgb(43 29 23 / 0.85), 0 18px 34px -24px rgb(43 29 23 / 0.55);
+  transition: transform 0.25s var(--ease-out);
+}
+.luggage-tag::before {
+  /* the eyelet */
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  top: 1.35rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 2px var(--mango-dark);
+}
+.luggage-tag:nth-child(odd) { transform: rotate(-1.2deg); }
+.luggage-tag:nth-child(even) { transform: rotate(1deg); }
+.luggage-tag:hover { transform: rotate(0) translateY(-3px); }
+.luggage-tag-title {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.luggage-tag-text { margin-top: 0.45rem; font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
+.luggage-tag-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: 0.8rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 1.15rem;
+}
+
+/* Chapter kicker reads "Day idea 01" in Francia's hand. */
+.day-idea {
+  font-family: var(--hand);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--hibiscus-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid, .luggage-tag { transition: none; }
+}
+
+/* The chapter number: a flamboyán sticker instead of an outlined numeral. */
+.chapter-index {
+  bottom: -1rem;
+  display: inline-grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 999px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+  -webkit-text-stroke: 0;
+  background: var(--hibiscus);
+  box-shadow: 0 3px 0 var(--hibiscus-dark);
+  transform: rotate(-8deg);
+}
+.chapter-photo { border-radius: 1.1rem; }

@@ -1,34 +1,33 @@
 {
   "about": {
-    "title": "Votre plus belle expérience de voyage commence ici",
-    "intro": "Chez {{name}}, nous mettons toute notre passion à transformer vos rêves de voyage en expériences inoubliables. Depuis notre création en 2015, nous nous engageons à offrir des services touristiques de grande qualité, avec une attention toute personnelle.",
-    "body": "Installés dans la magnifique République dominicaine, nous sommes spécialisés dans les **excursions, transferts, hôtels, vols et croisières**, avec un accompagnement sur mesure pour que votre voyage se déroule en douceur et en toute sérénité, du début à la fin.\n\nNotre équipe se distingue par son souci du détail, un service client exceptionnel et des expériences soigneusement sélectionnées — toujours aux meilleurs prix du marché. Que vous partiez en quête de trésors cachés ou que vous souhaitiez voyager en tout confort, {{name}} est votre partenaire de confiance pour des aventures inoubliables.",
-    "vision": "Offrir des expériences de voyage inoubliables en République dominicaine grâce à un service personnalisé, fiable et de grande qualité, qui dépasse les attentes de chaque voyageur, tout en promouvant le respect de notre culture et de notre environnement naturel.",
-    "mission": "Devenir l’entreprise de tourisme réceptif de référence en République dominicaine, reconnue pour l’excellence de son service, son innovation constante et son engagement fort en faveur du développement durable — le choix privilégié des voyageurs du monde entier.",
+    "title": "Bonjour, moi c’est Francia. Organisons vos jours de congé.",
+    "intro": "Francia Tours, c’est une façon simple, sur WhatsApp, de voir plus de la République dominicaine que la piscine de l’hôtel : excursions, transferts aéroport et semaines entières autour de Punta Cana, réglés dans une seule conversation.",
+    "body": "Vous me dites qui vient, ce qui vous plaît et combien de jours vous voulez voler à la piscine. Je vous renvoie un programme lisible : quel jour pour Saona, quel jour pour les buggys, et quels jours vous restez à l’hôtel pour profiter de ce que vous avez déjà payé.\n\nChaque excursion de ce site affiche le prix par personne avant la réservation, et ce qui est inclus quand nous le savons. Si quelque chose n’est pas clair, demandez. Une question sur WhatsApp ne coûte rien.\n\nFrancia Tours fait partie de la famille [Punta Cana Soy RD](https://puntacanasoyrd.com).",
+    "vision": "Une seule conversation du début à la fin : la première question, la réservation, l’heure de prise en charge et les photos d’après.",
+    "mission": "Vous vendre une excursion par jour. Les journées piscine font partie d’une bonne semaine, et un programme qui laisse du temps pour se reposer se savoure mieux.",
     "promises": [
       {
-        "title": "Un large choix",
-        "text": "Journées sur les îles, sentiers dans la jungle, histoire urbaine et aventures en haute mer — des dizaines d’excursions à travers tout le pays."
+        "title": "Prix par personne, affiché d’avance",
+        "text": "Le prix du ticket est ce que paie chaque personne. Tout supplément doit figurer sur la page de l’excursion avant la réservation ; si ce n’est pas clair, demandez-moi d’abord."
       },
       {
-        "title": "Réservation facile",
-        "text": "Pas de billets compliqués : choisissez votre jour, quelques clics suffisent, ou écrivez-nous simplement sur WhatsApp."
+        "title": "Journées piscine autorisées",
+        "text": "Une bonne semaine laisse de la place au repos. Le planificateur garde des jours libres exprès."
       },
       {
-        "title": "Hébergement",
-        "text": "Séjours en hôtels et complexes disponibles sur demande."
+        "title": "Tout dans une conversation",
+        "text": "Questions, réservations, changements et heures de prise en charge : tout passe par WhatsApp."
       },
       {
-        "title": "Les meilleurs guides",
-        "text": "Des guides certifiés et bilingues, prêts à prendre soin de vous où que vous alliez."
+        "title": "Des semaines, pas seulement des journées",
+        "text": "Transfert d’arrivée, journées sur l’île, transfert de départ : tout le séjour sur un seul tableau."
       }
-    ],
-    "founded": 2015
+    ]
   },
   "faq": [
     {
       "q": "Qu’est-ce qui est inclus dans le prix de chaque excursion ?",
-      "a": "Nos excursions comprennent généralement le transport, des guides bilingues, les droits d’entrée et parfois les boissons ou le déjeuner — selon l’excursion. Chaque activité indique précisément ce qui est inclus."
+      "a": "Cela dépend de l’excursion. Chaque fiche indique la prise en charge, le guide, le déjeuner ou les boissons quand ils sont inclus. Si vous ne trouvez pas, demandez sur WhatsApp avant de réserver."
     },
     {
       "q": "Comment réserver une excursion ?",
@@ -36,7 +35,7 @@
     },
     {
       "q": "Proposez-vous la prise en charge à l’hôtel ?",
-      "a": "Oui ! Nous assurons la prise en charge et le retour à l’hôtel dans la plupart des complexes de Punta Cana et des environs. Indiquez-nous simplement où vous séjournez au moment de réserver."
+      "a": "Beaucoup d’excursions comprennent la prise en charge dans les hôtels de Punta Cana et Bávaro, et la fiche le précise. Indiquez votre hôtel lors de la réservation."
     },
     {
       "q": "Que se passe-t-il s’il pleut le jour de l’excursion ?",
@@ -56,7 +55,7 @@
     "email": "",
     "whatsapp": "+1 (809) 252-0842",
     "mapUrl": "https://www.google.com/maps/search/18.683542,+-68.416016",
-    "intro": "Votre prochaine aventure dans les Caraïbes vous attend ! Une question sur les excursions, les transferts, les hôtels ou même les croisières ? Contactez-nous, tout simplement. Chez {{name}}, nous accueillons chaque voyageur comme un membre de la famille."
+    "intro": "Une question sur une excursion, un transfert ou une semaine entière ? Écrivez à Francia sur WhatsApp en indiquant votre date d’arrivée, votre hôtel et le nombre de voyageurs."
   },
   "policies": [
     {

@@ -1,34 +1,33 @@
 {
   "about": {
-    "title": "Tu mejor experiencia de viaje empieza aquí",
-    "intro": "En {{name}} nos apasiona convertir tus sueños de viaje en experiencias inolvidables. Desde nuestra fundación en 2015, nos hemos comprometido a ofrecer servicios turísticos de la más alta calidad con un toque personal.",
-    "body": "Desde la hermosa República Dominicana, nos especializamos en **excursiones, traslados, hoteles, vuelos y cruceros**, con una atención a la medida para que tu viaje sea fluido y placentero de principio a fin.\n\nNuestro equipo se distingue por su atención al detalle, un servicio al cliente excepcional y experiencias cuidadosamente seleccionadas, siempre a los mejores precios del mercado. Ya sea que busques joyas escondidas o viajar con total comodidad, {{name}} es tu aliado de confianza para vivir las aventuras más memorables.",
-    "vision": "Ofrecer experiencias de viaje inolvidables en la República Dominicana a través de un servicio personalizado, confiable y de alta calidad que supere las expectativas de cada viajero, promoviendo a la vez el respeto por nuestra cultura y nuestro entorno natural.",
-    "mission": "Convertirnos en la empresa líder de turismo receptivo en la República Dominicana, reconocida por la excelencia en el servicio, la innovación continua y un firme compromiso con la sostenibilidad: la opción preferida por viajeros de todo el mundo.",
+    "title": "Hola, soy Francia. Vamos a planear tus días libres.",
+    "intro": "Francia Tours es una forma sencilla, por WhatsApp, de ver más de República Dominicana que la piscina del hotel: excursiones, traslados al aeropuerto y semanas completas de vacaciones en Punta Cana, todo en un solo chat.",
+    "body": "Me dices quién viene, qué les gusta y cuántos días le quieren robar a la piscina. Yo te devuelvo un plan que se entiende: qué día para Saona, qué día para los buggies y qué días te quedas en el hotel disfrutando lo que ya pagaste.\n\nCada excursión de esta página muestra el precio por persona antes de reservar, y lo que incluye cuando lo sabemos. Si algo no está claro, pregunta. Preguntar por WhatsApp no cuesta nada.\n\nFrancia Tours es parte de la familia [Punta Cana Soy RD](https://puntacanasoyrd.com).",
+    "vision": "Un solo chat de principio a fin: la primera pregunta, la reserva, la hora de recogida y las fotos de después.",
+    "mission": "Venderte una excursión cada día. Los días de piscina también son parte de una buena semana, y un plan con tiempo para descansar se disfruta más.",
     "promises": [
       {
-        "title": "Muchas opciones",
-        "text": "Días de isla, senderos de selva, historia en la ciudad y aventuras en mar abierto: decenas de excursiones por todo el país."
+        "title": "Precio por persona, desde el principio",
+        "text": "El precio del ticket es lo que paga cada persona. Cualquier extra debe estar en la página del tour antes de reservar; si no está claro, pregúntame primero."
       },
       {
-        "title": "Reserva fácil",
-        "text": "Sin boletos complicados: elige tu día, toca un par de veces o simplemente escríbenos por WhatsApp."
+        "title": "Días de piscina permitidos",
+        "text": "Una buena semana tiene descanso. El planificador deja días libres a propósito."
       },
       {
-        "title": "Alojamiento",
-        "text": "Estancias en hoteles y resorts disponibles bajo solicitud."
+        "title": "Todo en un chat",
+        "text": "Preguntas, reservas, cambios y horas de recogida, todo por WhatsApp."
       },
       {
-        "title": "Los mejores guías",
-        "text": "Guías certificados y bilingües, listos para cuidarte dondequiera que vayas."
+        "title": "Semanas, no solo días",
+        "text": "Traslado de llegada, días de isla y traslado de salida: toda la estancia en un mismo tablero."
       }
-    ],
-    "founded": 2015
+    ]
   },
   "faq": [
     {
       "q": "¿Qué incluye el precio de cada tour?",
-      "a": "Nuestros tours suelen incluir transporte, guías bilingües, entradas y, en algunos casos, bebidas o almuerzo, según la excursión. En cada actividad se detalla exactamente lo que incluye."
+      "a": "Depende de la excursión. Cada tour indica la recogida, el guía, el almuerzo o las bebidas cuando están incluidos. Si no lo encuentras, pregunta por WhatsApp antes de reservar."
     },
     {
       "q": "¿Cómo reservo un tour?",
@@ -36,7 +35,7 @@
     },
     {
       "q": "¿Ofrecen recogida en el hotel?",
-      "a": "¡Sí! Ofrecemos recogida y regreso en la mayoría de los resorts de Punta Cana y sus alrededores. Solo dinos dónde te hospedas al hacer tu reserva."
+      "a": "Muchas excursiones incluyen recogida en hoteles de Punta Cana y Bávaro, y la página del tour lo indica. Dinos dónde te hospedas al reservar."
     },
     {
       "q": "¿Qué pasa si llueve el día de la excursión?",
@@ -56,7 +55,7 @@
     "email": "",
     "whatsapp": "+1 (809) 252-0842",
     "mapUrl": "https://www.google.com/maps/search/18.683542,+-68.416016",
-    "intro": "¿Listo para tu próxima aventura caribeña? Si tienes preguntas sobre tours, traslados, hoteles o incluso cruceros, solo escríbenos. En {{name}} tratamos a cada viajero como de la familia."
+    "intro": "¿Preguntas sobre una excursión, un traslado o una semana completa? Escríbele a Francia por WhatsApp y dile cuándo llegas, dónde te hospedas y cuántos son."
   },
   "policies": [
     {

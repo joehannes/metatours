@@ -1,13 +1,13 @@
 {
-  "storyTitle": "Envie d’une journée parfaite au paradis ?",
-  "storyTagline": "Dites-nous le jour, le groupe et l’ambiance — nous nous occupons du reste, de la prise en charge à l’hôtel jusqu’au dernier coucher de soleil.",
+  "storyTitle": "Le buffet sera toujours là à votre retour.",
+  "storyTagline": "Dites à Francia les dates, le groupe et l’envie du moment. Vous recevez un programme pour la semaine, heures de prise en charge comprises, et les journées piscine restent à vous.",
   "elements": [
     {
       "id": "edt-1",
       "type": "title",
       "order": 0,
       "content": {
-        "title": "Cap sur la jungle tropicale"
+        "title": "De la boue, exprès"
       }
     },
     {
@@ -31,7 +31,7 @@
       "type": "title",
       "order": 3,
       "content": {
-        "title": "Pleine mer et open bar"
+        "title": "Étoiles de mer, sable et un verre bien frais"
       }
     },
     {
@@ -55,7 +55,7 @@
       "type": "title",
       "order": 6,
       "content": {
-        "title": "Cinq siècles en une journée"
+        "title": "La plus ancienne ville des Amériques, en une journée"
       }
     },
     {
@@ -81,7 +81,7 @@
       "content": {
         "buttons": [
           {
-            "text": "Planifier ma journée",
+            "text": "Organiser ma semaine",
             "link": "/plan"
           }
         ]

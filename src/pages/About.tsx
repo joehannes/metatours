@@ -8,23 +8,24 @@ import { useI18n, type Locale } from '../contexts/I18nContext';
 import { useBrand } from '../contexts/BrandContext';
 import { useSitePages } from '../edt/sitePages';
 import { generateWhatsAppMessage } from '../utils/whatsapp';
+import PromisesSection from '../components/edt/home/PromisesSection';
 
 type L = Record<Locale, string>;
 
 const COPY = {
-  kicker: { en: 'About us', es: 'Sobre nosotros', fr: 'À propos', de: 'Über uns' },
-  vision: { en: 'Our vision', es: 'Nuestra visión', fr: 'Notre vision', de: 'Unsere Vision' },
-  mission: { en: 'Our mission', es: 'Nuestra misión', fr: 'Notre mission', de: 'Unsere Mission' },
-  why: { en: 'Why travel with us', es: 'Por qué viajar con nosotros', fr: 'Pourquoi voyager avec nous', de: 'Warum mit uns reisen' },
-  faqKicker: { en: 'FAQ', es: 'Preguntas frecuentes', fr: 'FAQ', de: 'FAQ' },
-  faqTitle: { en: 'Everything to know before the adventure', es: 'Todo lo que debes saber antes de la aventura', fr: 'Tout savoir avant l’aventure', de: 'Alles, was du vor dem Abenteuer wissen musst' },
-  still: { en: 'Still have questions?', es: '¿Aún tienes preguntas?', fr: 'Encore des questions ?', de: 'Noch Fragen?' },
-  chat: { en: 'Chat with our team', es: 'Habla con nuestro equipo', fr: 'Parlez à notre équipe', de: 'Schreib unserem Team' },
+  kicker: { en: 'About Francia', es: 'Sobre Francia', fr: 'À propos de Francia', de: 'Über Francia' },
+  howPlan: { en: 'How I plan', es: 'Cómo planeo', fr: 'Comment je m’organise', de: 'So plane ich' },
+  wont: { en: 'What I won’t do', es: 'Lo que no hago', fr: 'Ce que je ne fais pas', de: 'Was ich nicht mache' },
+  faqKicker: { en: 'Before you book', es: 'Antes de reservar', fr: 'Avant de réserver', de: 'Vor der Buchung' },
+  faqTitle: { en: 'The questions everybody asks', es: 'Lo que todo el mundo pregunta', fr: 'Les questions que tout le monde pose', de: 'Was alle fragen' },
+  still: { en: 'Something else on your mind?', es: '¿Te queda alguna duda?', fr: 'Une autre question ?', de: 'Noch etwas auf dem Herzen?' },
+  chat: { en: 'Ask Francia on WhatsApp', es: 'Pregúntale a Francia por WhatsApp', fr: 'Demander à Francia sur WhatsApp', de: 'Francia auf WhatsApp fragen' },
   tours: { en: 'See the excursions', es: 'Ver las excursiones', fr: 'Voir les excursions', de: 'Ausflüge ansehen' },
-  since: { en: 'Since', es: 'Desde', fr: 'Depuis', de: 'Seit' },
+  caption: { en: 'This could be your Tuesday', es: 'Este podría ser tu martes', fr: 'Ça pourrait être votre mardi', de: 'Das könnte dein Dienstag sein' },
+  sign: { en: '— Francia', es: '— Francia', fr: '— Francia', de: '— Francia' },
 };
 
-/** Who the company is, what it promises, and the questions guests ask before they book. */
+/** Francia in her own words (a taped note and a polaroid), her house rules, and the questions guests ask before they book. */
 const About: React.FC = () => {
   const { locale } = useI18n();
   const { brandSettings } = useBrand();
@@ -37,51 +38,46 @@ const About: React.FC = () => {
       <PageHeader tone="paper" image="/imgs/edt/gallery/flag-pier.webp" kicker={COPY.kicker[locale]} title={about?.title ?? COPY.kicker[locale]} subtitle={about?.intro} />
 
       {about && (
-        <section className="section-shell grid gap-12 py-16 lg:grid-cols-12 lg:py-24">
+        <section className="section-shell grid items-start gap-14 py-16 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-7">
-            <div className="lede">
-              <MarkdownRenderer content={about.body} />
+            <div className="note-card">
+              <span className="tape" aria-hidden="true" />
+              <div className="text-lg leading-[2rem] text-ink-soft">
+                <MarkdownRenderer content={about.body} />
+              </div>
+              <span className="note-sign">{COPY.sign[locale]}</span>
             </div>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            <div className="tag-row mt-12">
               {[
-                { title: COPY.vision[locale], text: about.vision },
-                { title: COPY.mission[locale], text: about.mission },
+                { title: COPY.howPlan[locale], text: about.vision },
+                { title: COPY.wont[locale], text: about.mission },
               ].map((item) => (
-                <div key={item.title} className="vm-card flex-col gap-3">
-                  <h2 className="font-display text-2xl uppercase">{item.title}</h2>
-                  <p className="leading-relaxed text-ink-soft">{item.text}</p>
+                <div key={item.title} className="luggage-tag">
+                  <h2 className="luggage-tag-title">{item.title}</h2>
+                  <p className="luggage-tag-text">{item.text}</p>
                 </div>
               ))}
             </div>
           </div>
-          <div className="relative lg:col-span-5">
-            <div className="chapter-photo photo-graded aspect-[4/5]">
-              <img src="/imgs/edt/gallery/moment-10.webp" alt="" className="h-full w-full object-cover" loading="lazy" />
-            </div>
-            <div className="welcome-seal !left-auto !right-6 !top-auto -bottom-10">
-              <span className="font-condensed text-[0.7rem] font-bold uppercase tracking-[0.24em] text-gold-dark">{COPY.since[locale]}</span>
-              <span className="font-display text-4xl leading-none text-ink">{about.founded}</span>
-            </div>
+          <div className="relative lg:col-span-5" aria-hidden="true">
+            <figure className="polaroid relative mx-auto max-w-sm" style={{ ['--tilt' as string]: '-2.5deg' }}>
+              <span className="tape tape-mango" style={{ top: '-0.7rem', left: '35%', transform: 'rotate(4deg)' }} />
+              <div className="polaroid-photo aspect-[4/5]">
+                <img src="/imgs/edt/gallery/moment-10.webp" alt="" className="h-full w-full object-cover" loading="lazy" />
+              </div>
+              <figcaption className="polaroid-caption">{COPY.caption[locale]}</figcaption>
+            </figure>
+            <span className="stamp absolute -bottom-6 right-4 inline-grid sm:right-10">
+              <span className="stamp-inner">
+                <span className="font-display text-lg font-extrabold leading-none">Soy RD</span>
+                <span className="text-[0.6rem] font-bold uppercase tracking-[0.18em]">Punta Cana</span>
+              </span>
+            </span>
           </div>
         </section>
       )}
 
-      {about && about.promises.length > 0 && (
-        <section className="bg-ink py-16 text-paper sm:py-20">
-          <div className="section-shell">
-            <span className="kicker kicker-light">{COPY.why[locale]}</span>
-            <div className="mt-8 grid gap-px overflow-hidden rounded-[8px] bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
-              {about.promises.map((promise, index) => (
-                <div key={promise.title} className="promise-card">
-                  <span className="font-condensed text-sm font-bold tracking-[0.2em] text-gold">{String(index + 1).padStart(2, '0')}</span>
-                  <h3 className="mt-6 font-display text-2xl uppercase text-white">{promise.title}</h3>
-                  <p className="mt-3 leading-relaxed text-paper/75">{promise.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      {about && about.promises.length > 0 && <PromisesSection />}
 
       {pages && pages.faq.length > 0 && (
         <section id="faq" className="section-shell scroll-mt-28 py-16 sm:py-24">
@@ -94,7 +90,7 @@ const About: React.FC = () => {
                 <FaWhatsapp className="h-5 w-5" /> {COPY.chat[locale]}
               </a>
             </div>
-            <div className="divide-y divide-ink/10 rounded-[8px] bg-white shadow-ink-sm ring-1 ring-ink/10 lg:col-span-8">
+            <div className="divide-y divide-ink/10 rounded-[1.1rem] bg-white shadow-ink-sm ring-1 ring-ink/10 lg:col-span-8">
               {pages.faq.map((item, index) => (
                 <div key={item.q}>
                   <button

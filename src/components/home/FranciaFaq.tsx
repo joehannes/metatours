@@ -18,10 +18,10 @@ const FAQ: Array<{ q: L; a: L }> = [
       de: 'Kann man das Hotel bedenkenlos verlassen?',
     },
     a: {
-      en: 'Yes. Every trip uses licensed vehicles and guides, picks you up at your lobby and brings you back to it. Keep the usual travel sense — sunscreen and water are the real risks.',
-      es: 'Sí. Cada excursión usa vehículos y guías con licencia, te recoge en el lobby y te devuelve allí. Con el sentido común de siempre: el verdadero peligro es olvidar el protector solar.',
-      fr: 'Oui. Véhicules et guides agréés, prise en charge et retour à votre hôtel. Le vrai danger, c’est d’oublier la crème solaire et l’eau.',
-      de: 'Ja. Lizenzierte Fahrzeuge und Guides, Abholung und Rückfahrt an deiner Lobby. Das echte Risiko ist Sonnenbrand – also Sonnencreme und Wasser einpacken.',
+      en: 'On an organised excursion you travel with the group and a guide, and when the tour page says pickup is included you are collected at your lobby and brought back. Ask Francia about any tour before you book, and keep the usual travel sense: sunscreen and water matter more than you think.',
+      es: 'En una excursión organizada vas con el grupo y un guía, y cuando la página del tour dice que incluye recogida, te buscan en el lobby y te devuelven allí. Pregúntale a Francia por cualquier tour antes de reservar, y con el sentido común de siempre: el protector solar y el agua importan más de lo que crees.',
+      fr: 'En excursion organisée, vous voyagez avec le groupe et un guide, et quand la fiche indique la prise en charge, on vient vous chercher à l’hôtel et on vous y ramène. Posez vos questions à Francia avant de réserver, et gardez les bons réflexes : crème solaire et eau avant tout.',
+      de: 'Bei einem organisierten Ausflug bist du mit der Gruppe und einem Guide unterwegs, und wenn die Tourseite die Abholung nennt, wirst du an der Lobby abgeholt und zurückgebracht. Frag Francia vor der Buchung zu jeder Tour, und denk an das Übliche: Sonnencreme und Wasser sind wichtiger, als man denkt.',
     },
   },
   {

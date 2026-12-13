@@ -1,13 +1,13 @@
 {
-  "storyTitle": "¿Listo para tu día perfecto en el paraíso?",
-  "storyTagline": "Cuéntanos el día, el grupo y el ambiente que buscas; nosotros nos encargamos del resto, desde la recogida en el hotel hasta el último atardecer.",
+  "storyTitle": "El buffet va a seguir ahí cuando vuelvas.",
+  "storyTagline": "Dile a Francia los días, el grupo y las ganas que traen. Recibes un plan para la semana con las horas de recogida, y los días de piscina siguen siendo tuyos.",
   "elements": [
     {
       "id": "edt-1",
       "type": "title",
       "order": 0,
       "content": {
-        "title": "Adéntrate en el trópico salvaje"
+        "title": "Barro, pero del bueno"
       }
     },
     {
@@ -31,7 +31,7 @@
       "type": "title",
       "order": 3,
       "content": {
-        "title": "Mar abierto, barra libre"
+        "title": "Estrellas de mar, arena y algo frío"
       }
     },
     {
@@ -55,7 +55,7 @@
       "type": "title",
       "order": 6,
       "content": {
-        "title": "Cinco siglos en un solo día"
+        "title": "La ciudad más antigua de las Américas, en un día"
       }
     },
     {
@@ -81,7 +81,7 @@
       "content": {
         "buttons": [
           {
-            "text": "Planear mi día",
+            "text": "Armar mi semana",
             "link": "/plan"
           }
         ]

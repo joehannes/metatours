@@ -1,26 +1,31 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { HiOutlineCalendar, HiOutlineCollection, HiOutlineHome, HiOutlineShieldCheck } from 'react-icons/hi';
+import { FaTicketAlt, FaUmbrellaBeach, FaWhatsapp, FaCalendarAlt } from 'react-icons/fa';
 import { useI18n, type Locale } from '../../../contexts/I18nContext';
 import { useSitePages } from '../../../edt/sitePages';
 
 type L = Record<Locale, string>;
 
-const COPY = {
-  kicker: { en: 'Why us', es: 'Por qué nosotros', fr: 'Pourquoi nous', de: 'Warum wir' },
-  title1: { en: 'Serious about', es: 'En serio con', fr: 'Sérieux sur', de: 'Ernst beim' },
-  title2: { en: 'the fun part', es: 'la diversión', fr: 'le plaisir', de: 'Spaß' },
+const COPY: Record<'kicker' | 'title1' | 'title2' | 'text', L> = {
+  kicker: { en: 'House rules', es: 'Reglas de la casa', fr: 'Règles de la maison', de: 'Hausregeln' },
+  title1: { en: 'Short rules,', es: 'Reglas cortas,', fr: 'Des règles courtes,', de: 'Kurze Regeln,' },
+  title2: { en: 'no small print', es: 'sin letra pequeña', fr: 'sans petits caractères', de: 'kein Kleingedrucktes' },
   text: {
-    en: 'Certified guides, licensed vehicles, hotel pickup on time and one team on WhatsApp from the first question to the last photo.',
-    es: 'Guías certificados, vehículos con licencia, recogida puntual en el hotel y un solo equipo en WhatsApp desde la primera pregunta hasta la última foto.',
-    fr: 'Guides certifiés, véhicules agréés, prise en charge à l’heure à l’hôtel et une seule équipe sur WhatsApp, de la première question à la dernière photo.',
-    de: 'Zertifizierte Guides, lizenzierte Fahrzeuge, pünktliche Abholung am Hotel und ein Team auf WhatsApp — von der ersten Frage bis zum letzten Foto.',
+    en: 'What holds for every booking, in plain words. If a tour page and this list ever disagree, ask Francia on WhatsApp before you pay.',
+    es: 'Lo que vale para cada reserva, en palabras claras. Si alguna vez la página de un tour y esta lista no coinciden, pregúntale a Francia por WhatsApp antes de pagar.',
+    fr: 'Ce qui vaut pour chaque réservation, en mots simples. Si une fiche d’excursion et cette liste ne disent pas la même chose, demandez à Francia sur WhatsApp avant de payer.',
+    de: 'Was für jede Buchung gilt, in klaren Worten. Wenn eine Tourseite und diese Liste sich mal widersprechen, frag Francia auf WhatsApp, bevor du zahlst.',
   },
 };
 
-const ICONS = [HiOutlineCollection, HiOutlineCalendar, HiOutlineHome, HiOutlineShieldCheck];
+const ICONS = [
+  { Icon: FaTicketAlt, tone: 'bg-hibiscus' },
+  { Icon: FaUmbrellaBeach, tone: 'bg-lagoon' },
+  { Icon: FaWhatsapp, tone: 'bg-jungle' },
+  { Icon: FaCalendarAlt, tone: 'bg-mango-dark' },
+];
 
-/** "Serious about the fun part": the four promises from the About page, numbered, over one big photograph. */
+/** Francia's house rules: the four promises from the About page as luggage tags on a larimar band. */
 const PromisesSection: React.FC = () => {
   const { locale } = useI18n();
   const pages = useSitePages(locale);
@@ -28,38 +33,36 @@ const PromisesSection: React.FC = () => {
   const promises = pages?.about.promises ?? [];
 
   return (
-    <section className="home-section relative overflow-hidden bg-ink text-paper">
-      <div className="absolute inset-0" aria-hidden="true">
-        <img src="/imgs/edt/tours/polaris-vip-punta-cana/1.webp" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover opacity-35" />
-        <div className="absolute inset-0 bg-[linear-gradient(100deg,rgb(20_22_26/0.96)_0%,rgb(20_22_26/0.78)_50%,rgb(20_22_26/0.5)_100%)]" />
-        <div className="hero-grain absolute inset-0" />
-      </div>
-      <div className="section-shell relative py-24 sm:py-32">
-        <div className="max-w-3xl">
-          <span className="kicker kicker-light">{COPY.kicker[locale]}</span>
-          <h2 className="display-lg mt-4 text-white">
-            {COPY.title1[locale]} <span className="text-mango">{COPY.title2[locale]}</span>
-          </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/80">{COPY.text[locale]}</p>
+    <section className="home-section relative overflow-hidden bg-sky-light text-ink">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-lagoon-light opacity-80" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-16 -left-10 h-48 w-48 rounded-full bg-mango-light opacity-60" />
+      <div className="section-shell relative py-20 sm:py-28">
+        <div className="grid gap-6 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <span className="kicker">{COPY.kicker[locale]}</span>
+            <h2 className="display-lg mt-4">
+              {COPY.title1[locale]} <span className="scribble text-hibiscus">{COPY.title2[locale]}</span>
+            </h2>
+          </div>
+          <p className="lede md:col-span-5">{COPY.text[locale]}</p>
         </div>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[8px] bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="tag-row tag-row-4 mt-14">
           {promises.map((promise, index) => {
-            const Icon = ICONS[index % ICONS.length];
+            const { Icon, tone } = ICONS[index % ICONS.length];
             return (
               <motion.div
                 key={promise.title}
-                className="promise-card"
+                className="luggage-tag"
                 initial={reduced ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.6, delay: index * 0.08 }}
               >
-                <div className="flex items-center justify-between">
-                  <Icon className="h-8 w-8 text-mango" />
-                  <span className="font-condensed text-sm font-bold tracking-[0.2em] text-gold">{String(index + 1).padStart(2, '0')}</span>
-                </div>
-                <h3 className="mt-8 font-display text-2xl uppercase text-white">{promise.title}</h3>
-                <p className="mt-3 text-[0.98rem] leading-relaxed text-paper/75">{promise.text}</p>
+                <span className={`luggage-tag-icon ${tone}`}>
+                  <Icon />
+                </span>
+                <h3 className="luggage-tag-title">{promise.title}</h3>
+                <p className="luggage-tag-text">{promise.text}</p>
               </motion.div>
             );
           })}

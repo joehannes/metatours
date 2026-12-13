@@ -31,7 +31,8 @@ export interface SitePages {
     vision: string;
     mission: string;
     promises: Array<{ title: string; text: string }>;
-    founded: number;
+    /** Year founded. Francia Tours leaves it out: no history is claimed that is not hers. */
+    founded?: number;
   };
   faq: Array<{ q: string; a: string }>;
   contact: {
