@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FormattedMessage } from 'react-intl';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { MdShoppingCart } from 'react-icons/md';
-import { FaWhatsapp } from 'react-icons/fa';
+import { FaStar, FaWhatsapp } from 'react-icons/fa';
 import { HiOutlineMail, HiOutlineLocationMarker } from 'react-icons/hi';
 import AdminNav from './AdminNav';
 import CartBadge from '../cart/CartBadge';
@@ -18,6 +18,7 @@ import { generateWhatsAppMessage } from '../../utils/whatsapp';
 import { withSpanish } from '../../lib/waBilingual';
 import { BrandLogo, CONTACT, SocialIcons } from '../edt/brand';
 import PlannerBarControls from '../edt/PlannerBarControls';
+import ReviewLink, { REVIEW_LABEL } from '../ReviewLink';
 import { useSitePages } from '../../edt/sitePages';
 
 /**
@@ -261,6 +262,12 @@ const Header: React.FC = () => {
                   <FaWhatsapp className="h-3.5 w-3.5 text-gold" /> {brandSettings.phoneNumber}
                 </a>
               )}
+              <ReviewLink
+                className="inline-flex items-center gap-1.5 font-semibold text-paper/90 no-underline hover:text-mango-light"
+                title={REVIEW_LABEL[locale] ?? REVIEW_LABEL.en}
+              >
+                <FaStar className="h-3.5 w-3.5 text-gold" /> {REVIEW_LABEL[locale] ?? REVIEW_LABEL.en}
+              </ReviewLink>
               {contactEmail && (
                 <a href={`mailto:${contactEmail}`} className="inline-flex items-center gap-1.5 font-medium text-paper/80 no-underline hover:text-mango-light">
                   <HiOutlineMail className="h-3.5 w-3.5 text-gold" /> {contactEmail}
@@ -312,6 +319,15 @@ const Header: React.FC = () => {
             <div className="flex items-center gap-2">
               {/* The planner's voice play/pause and Enter, there only. */}
               {location.pathname.startsWith('/plan') && <PlannerBarControls tone={overPhoto ? 'light' : 'dark'} />}
+              <ReviewLink
+                title={REVIEW_LABEL[locale] ?? REVIEW_LABEL.en}
+                className={`grid h-10 w-10 place-items-center rounded-[3px] no-underline transition ${
+                  overPhoto ? 'text-mango-light hover:bg-white/10' : 'text-mango-dark hover:bg-paper-warm'
+                }`}
+              >
+                <FaStar className="h-5 w-5" aria-hidden="true" />
+                <span className="sr-only">{REVIEW_LABEL[locale] ?? REVIEW_LABEL.en}</span>
+              </ReviewLink>
               <Link
                 to="/cart"
                 onClick={(event) => {

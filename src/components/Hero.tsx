@@ -12,6 +12,7 @@ import { getPublishedTestimonials, getRatingVisibility } from '../services/testi
 import { getServiceSlug } from '../services/toursService';
 import { generateWhatsAppMessage } from '../utils/whatsapp';
 import { bilingualText } from '../lib/waBilingual';
+import ReviewLink, { REVIEW_LABEL } from './ReviewLink';
 import { descriptionField, smallImage, useTours } from '../edt/useTours';
 
 interface HeroProps {
@@ -220,6 +221,14 @@ const Hero: React.FC<HeroProps> = ({ backgroundImage, backgroundVideo }) => {
                 <FaWhatsapp className="h-5 w-5" />
                 <span className="hidden sm:inline">WhatsApp</span>
               </a>
+              <ReviewLink className="btn-outline-light" title={REVIEW_LABEL[locale] ?? REVIEW_LABEL.en}>
+                <span className="flex items-center gap-0.5 text-mango" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((star) => (
+                    <FaStar key={star} className="h-3.5 w-3.5" />
+                  ))}
+                </span>
+                {REVIEW_LABEL[locale] ?? REVIEW_LABEL.en}
+              </ReviewLink>
             </motion.div>
           </motion.div>
 
