@@ -6,6 +6,7 @@ import { getContentLocale, useI18n } from '../contexts/I18nContext';
 import { ServiceCategory, Tour, getServiceSlug, getServicesByCategory, perPersonTier } from '../services/toursService';
 import { useBrand } from '../contexts/BrandContext';
 import { generateWhatsAppMessage } from '../utils/whatsapp';
+import { bilingualMessage } from '../lib/waBilingual';
 import { getTransferConfig } from '../services/transferConfigService';
 import { calculateDistancePrice } from '../services/transferPricingEngine';
 import type { TransferConfig, TransferFormData, TransferPriceResult } from '../types/transport';
@@ -241,25 +242,30 @@ const ServiceDetails: React.FC = () => {
   const handleContactWhatsApp = () => {
     const originZone = getRegionFromAddress(selectedOrigin);
     const destZone = getRegionFromAddress(selectedDestination);
-    const baseLine = locale === 'es' ? 'Precio base (distancia):' : 'Distance price:';
-    const discountLine = locale === 'es' ? 'Descuento total:' : 'Total discount:';
-    const addonsLine = locale === 'es' ? 'Otros recargos / extras:' : 'Other add-ons:';
-    const totalLine = locale === 'es' ? 'Total estimado:' : 'Estimated total:';
+    // Built once in the guest's language (English off the Spanish site) and once in Spanish for the operator.
+    const build = (lang: string) => {
+    const es = lang === 'es';
+    const baseLine = es ? 'Precio base (distancia):' : 'Distance price:';
+    const discountLine = es ? 'Descuento total:' : 'Total discount:';
+    const addonsLine = es ? 'Otros recargos / extras:' : 'Other add-ons:';
+    const totalLine = es ? 'Total estimado:' : 'Estimated total:';
 
     const lines = [] as string[];
-    lines.push(locale === 'es' ? 'Hola, quisiera reservar un traslado:' : "Hello, I'd like to book a transfer:");
+    lines.push(es ? 'Hola, quisiera reservar un traslado:' : "Hello, I'd like to book a transfer:");
     if (selectedRoute) {
-      lines.push(`${locale === 'es' ? 'Desde' : 'From'}: ${selectedRoute.origin} ${originZone ? `(${originZone})` : ''}`);
-      lines.push(`${locale === 'es' ? 'Hasta' : 'To'}: ${selectedRoute.destination} ${destZone ? `(${destZone})` : ''}`);
+      lines.push(`${es ? 'Desde' : 'From'}: ${selectedRoute.origin} ${originZone ? `(${originZone})` : ''}`);
+      lines.push(`${es ? 'Hasta' : 'To'}: ${selectedRoute.destination} ${destZone ? `(${destZone})` : ''}`);
       lines.push(`${baseLine} USD ${basePrice ?? 'N/A'}`);
       lines.push(`${discountLine} USD ${totalDiscount}`);
       lines.push(`${addonsLine} USD ${otherAddons}`);
       lines.push(`${totalLine} USD ${finalTotal ?? 'N/A'}`);
     } else {
-      lines.push(`${locale === 'es' ? 'Servicio' : 'Service'}: ${service.title}`);
+      lines.push(`${es ? 'Servicio' : 'Service'}: ${service.title}`);
     }
 
-    const msg = lines.join('\n');
+    return lines.join('\n');
+    };
+    const msg = bilingualMessage(locale, build);
     const url = generateWhatsAppMessage(brandSettings.phoneNumber, msg);
     if (url) window.open(url, '_blank');
   };

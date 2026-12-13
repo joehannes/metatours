@@ -17,6 +17,8 @@ import { usePlannerCopy } from '../../planner/usePlannerCopy';
 import { buildPlanMessage } from '../../planner/engine';
 import { useBrand } from '../../contexts/BrandContext';
 import { generateWhatsAppMessage } from '../../utils/whatsapp';
+import { withSpanish } from '../../lib/waBilingual';
+import { getPlannerCopy } from '../../planner/copy';
 import { ProfileChips } from './ProfileChips';
 import { PlanTourCard } from './PlanTourCard';
 import { playClickFx, playHoverFx } from '../../lib/soundEngine';
@@ -62,11 +64,16 @@ export const PlanResult: React.FC = () => {
 
   const whatsappUrl = useMemo(() => {
     if (!plan) return '';
+    // The guest's language first, then the same plan in Spanish for the operator.
     return generateWhatsAppMessage(
       brandSettings.phoneNumber,
-      buildPlanMessage(plan, profile, copy, brandSettings.brandName)
+      withSpanish(
+        locale,
+        buildPlanMessage(plan, profile, copy, brandSettings.brandName),
+        locale === 'es' ? '' : buildPlanMessage(plan, profile, getPlannerCopy('es', brandSettings.contactName), brandSettings.brandName)
+      )
     );
-  }, [plan, profile, copy, brandSettings.phoneNumber, brandSettings.brandName]);
+  }, [plan, profile, copy, locale, brandSettings.phoneNumber, brandSettings.brandName, brandSettings.contactName]);
 
   if (loading || !plan) {
     return (

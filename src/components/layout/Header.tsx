@@ -15,6 +15,7 @@ import { useI18n, type Locale } from '../../contexts/I18nContext';
 import { playClickFx } from '../../lib/soundEngine';
 import { getAdminPassword, clearAdminPassword } from '../../services/authStore';
 import { generateWhatsAppMessage } from '../../utils/whatsapp';
+import { withSpanish } from '../../lib/waBilingual';
 import { BrandLogo, CONTACT, SocialIcons } from '../edt/brand';
 import PlannerBarControls from '../edt/PlannerBarControls';
 import { useSitePages } from '../../edt/sitePages';
@@ -127,7 +128,7 @@ const MobileMenu: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       <div className="space-y-5 border-t border-ink/10 px-5 py-6">
         <LanguageSwitcher inline />
         <a
-          href={generateWhatsAppMessage(brandSettings.phoneNumber, WA_HELLO[locale])}
+          href={generateWhatsAppMessage(brandSettings.phoneNumber, withSpanish(locale, WA_HELLO[locale], WA_HELLO.es))}
           target="_blank"
           rel="noopener noreferrer"
           className="btn-wa w-full"
@@ -250,7 +251,7 @@ const Header: React.FC = () => {
               </a>
               {brandSettings.phoneNumber && (
                 <a
-                  href={generateWhatsAppMessage(brandSettings.phoneNumber, WA_HELLO[locale])}
+                  href={generateWhatsAppMessage(brandSettings.phoneNumber, withSpanish(locale, WA_HELLO[locale], WA_HELLO.es))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="top-whatsapp-link"
@@ -331,7 +332,7 @@ const Header: React.FC = () => {
               {/* Wrapped: the button's own display would override `hidden`. */}
               <span className="hidden sm:block">
                 <a
-                  href={generateWhatsAppMessage(brandSettings.phoneNumber, WA_HELLO[locale])}
+                  href={generateWhatsAppMessage(brandSettings.phoneNumber, withSpanish(locale, WA_HELLO[locale], WA_HELLO.es))}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => playClickFx()}

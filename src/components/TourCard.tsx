@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { FaWhatsapp } from 'react-icons/fa';
 import { HiCheck, HiChevronDown, HiClock, HiLocationMarker, HiMinus, HiPlus } from 'react-icons/hi';
 import { generateWhatsAppMessage } from '../utils/whatsapp';
+import { withSpanish } from '../lib/waBilingual';
 import { useBrand } from '../contexts/BrandContext';
 import { PricingOption, perPersonTier } from '../services/toursService';
 import PaymentDropdown from './ui/PaymentDropdown';
@@ -122,15 +123,20 @@ const TourCard: React.FC<TourCardProps> = ({
   });
 
   const whatsapp = () => {
-    let message = `Hello, I want to book ${excursionName} with ${brandName}\n`;
-    message += `Participants: ${multi ? breakdown : `${persons} ${persons === 1 ? 'person' : 'persons'}`}\n`;
-    message += `Preferred date: ${formattedSelectedDate || 'Not specified'}\n`;
-    message += `Price: ${totalAmount > 0 ? totalAmount : price} USD\n`;
-    message += `Hola, deseo reservar el ${excursionName} con ${brandName}\n`;
-    message += `Participantes: ${multi ? breakdown : `${persons} ${persons === 1 ? 'persona' : 'personas'}`}\n`;
-    message += `Fecha preferida: ${formattedSelectedDate || 'No especificada'}\n`;
-    message += `Precio: ${totalAmount > 0 ? totalAmount : price} USD`;
-    return generateWhatsAppMessage(brandSettings.phoneNumber, message);
+    // English for guests off the Spanish site, with the Spanish under it for the operator.
+    const english = [
+      `Hello, I want to book ${excursionName} with ${brandName}`,
+      `Participants: ${multi ? breakdown : `${persons} ${persons === 1 ? 'person' : 'persons'}`}`,
+      `Preferred date: ${formattedSelectedDate || 'Not specified'}`,
+      `Price: ${totalAmount > 0 ? totalAmount : price} USD`,
+    ].join('\n');
+    const spanish = [
+      `Hola, deseo reservar el ${excursionName} con ${brandName}`,
+      `Participantes: ${multi ? breakdown : `${persons} ${persons === 1 ? 'persona' : 'personas'}`}`,
+      `Fecha preferida: ${formattedSelectedDate || 'No especificada'}`,
+      `Precio: ${totalAmount > 0 ? totalAmount : price} USD`,
+    ].join('\n');
+    return generateWhatsAppMessage(brandSettings.phoneNumber, withSpanish(locale, english, spanish));
   };
 
   const step = (tier: string, delta: number) => {

@@ -10,6 +10,7 @@ import FABWhatsApp from '../components/FABWhatsApp';
 import { useBrand } from '../contexts/BrandContext';
 import { getContentLocale, useI18n } from '../contexts/I18nContext';
 import { generateWhatsAppMessage } from '../utils/whatsapp';
+import { bilingualText } from '../lib/waBilingual';
 import { generateBlogListStructuredData } from '../utils/seoHelpers';
 import { getIntroStoryPreferred, StoryData } from '../services/introStoryService';
 import { useBlog } from '../contexts/BlogContext';
@@ -122,7 +123,7 @@ const Home: React.FC = () => {
                 window.open(
                   generateWhatsAppMessage(
                     brandSettings.phoneNumber,
-                    say({ en: 'Hi! I would like information about your tours.', es: '¡Hola! Me gustaría información sobre sus tours.', fr: 'Bonjour ! J’aimerais des informations sur vos excursions.', de: 'Hallo! Ich hätte gern Infos zu euren Touren.' })
+                    bilingualText(locale, { en: 'Hi! I would like information about your tours.', es: '¡Hola! Me gustaría información sobre sus tours.', fr: 'Bonjour ! J’aimerais des informations sur vos excursions.', de: 'Hallo! Ich hätte gern Infos zu euren Touren.' })
                   ),
                   '_blank'
                 );

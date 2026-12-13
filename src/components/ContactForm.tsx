@@ -3,6 +3,7 @@ import { FormattedMessage } from 'react-intl';
 import { useSearchParams } from 'react-router-dom';
 import { MdPerson, MdEmail, MdPhone, MdMessage, MdSend } from 'react-icons/md';
 import { generateWhatsAppMessage } from '../utils/whatsapp';
+import { withSpanish } from '../lib/waBilingual';
 import { useBrand } from '../contexts/BrandContext';
 import { useI18n } from '../contexts/I18nContext';
 import { localeText } from '../lib/localeText';
@@ -48,7 +49,10 @@ const ContactForm = () => {
 
     // WhatsApp first, inside the click, so the browser does not block it —
     // quietly: the message is stored, so there is nothing to ask on return.
-    const text = `${localeText(locale, { en: 'Hello, my name is', es: 'Hola, mi nombre es', de: 'Hallo, ich heiße', fr: 'Bonjour, je m’appelle' })} ${name}. Email: ${email}. ${localeText(locale, { en: 'Phone', es: 'Teléfono', de: 'Telefon', fr: 'Téléphone' })}: ${phone}.\n\n${message}`;
+    // The guest's own words go once; the greeting around them is repeated in Spanish for the operator.
+    const intro = (lang: string) =>
+      `${localeText(lang, { en: 'Hello, my name is', es: 'Hola, mi nombre es', de: 'Hallo, ich heiße', fr: 'Bonjour, je m’appelle' })} ${name}. Email: ${email}. ${localeText(lang, { en: 'Phone', es: 'Teléfono', de: 'Telefon', fr: 'Téléphone' })}: ${phone}.`;
+    const text = `${withSpanish(locale, intro(locale), intro('es'))}\n\n${message}`;
     const whatsappUrl = generateWhatsAppMessage(brandSettings.phoneNumber, text);
     if (whatsappUrl) openWhatsAppQuietly(whatsappUrl);
 

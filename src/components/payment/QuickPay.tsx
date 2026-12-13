@@ -18,6 +18,7 @@ import {
 } from '../../services/paymentService';
 import { submitContactRequest } from '../../services/contactRequestService';
 import { generateWhatsAppMessage } from '../../utils/whatsapp';
+import { bilingualMessage, withSpanish } from '../../lib/waBilingual';
 import { startAttempt } from '../../lib/paymentAttempt';
 import { getNotifyFlags } from '../../services/notifyService';
 
@@ -239,7 +240,11 @@ const QuickPay: React.FC<{ id?: string }> = ({ id = 'pay' }) => {
 
   const tellUrl = generateWhatsAppMessage(
     brandSettings.phoneNumber,
-    `${localeText(locale, { en: 'Hello! I just paid', es: '¡Hola! Acabo de pagar', de: 'Hallo! Ich habe gerade', fr: 'Bonjour ! Je viens de payer' })} US$ ${valid ? value.toFixed(2) : amount}${locale === 'de' ? ' bezahlt' : ''} (${left === 'paypal' ? 'PayPal' : left === 'mio' ? 'MIO' : localeText(locale, { en: 'card', es: 'tarjeta', de: 'Karte', fr: 'carte' })}) — ${reference.trim() || '—'}${name ? ` · ${name}` : ''}`
+    bilingualMessage(
+      locale,
+      (lang) =>
+        `${localeText(lang, { en: 'Hello! I just paid', es: '¡Hola! Acabo de pagar', de: 'Hallo! Ich habe gerade', fr: 'Bonjour ! Je viens de payer' })} US$ ${valid ? value.toFixed(2) : amount}${lang === 'de' ? ' bezahlt' : ''} (${left === 'paypal' ? 'PayPal' : left === 'mio' ? 'MIO' : localeText(lang, { en: 'card', es: 'tarjeta', de: 'Karte', fr: 'carte' })}) — ${reference.trim() || '—'}${name ? ` · ${name}` : ''}`
+    )
   );
 
   const anyMethod = methods.card.visible || methods.paypal.visible || methods.mio.visible;
@@ -254,7 +259,7 @@ const QuickPay: React.FC<{ id?: string }> = ({ id = 'pay' }) => {
         <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl bg-ink/5 p-4 text-sm text-ink-soft">
           <span className="flex-1">{t.none}</span>
           {generateWhatsAppMessage(brandSettings.phoneNumber, '') && (
-            <a href={generateWhatsAppMessage(brandSettings.phoneNumber, `${t.title}: ${reference}`)} target="_blank" rel="noreferrer" className="tropical-button gap-2">
+            <a href={generateWhatsAppMessage(brandSettings.phoneNumber, withSpanish(locale, `${t.title}: ${reference}`, `Paga un depósito o el monto acordado: ${reference}`))} target="_blank" rel="noreferrer" className="tropical-button gap-2">
               <FaWhatsapp /> WhatsApp
             </a>
           )}

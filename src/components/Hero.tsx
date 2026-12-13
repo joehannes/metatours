@@ -11,6 +11,7 @@ import { playClickFx } from '../lib/soundEngine';
 import { getPublishedTestimonials, getRatingVisibility } from '../services/testimonialService';
 import { getServiceSlug } from '../services/toursService';
 import { generateWhatsAppMessage } from '../utils/whatsapp';
+import { bilingualText } from '../lib/waBilingual';
 import { descriptionField, smallImage, useTours } from '../edt/useTours';
 
 interface HeroProps {
@@ -209,7 +210,7 @@ const Hero: React.FC<HeroProps> = ({ backgroundImage, backgroundVideo }) => {
                 {t(locale, COPY.plan)}
               </Link>
               <a
-                href={generateWhatsAppMessage(brandSettings.phoneNumber, t(locale, COPY.wa))}
+                href={generateWhatsAppMessage(brandSettings.phoneNumber, bilingualText(locale, COPY.wa))}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playClickFx()}

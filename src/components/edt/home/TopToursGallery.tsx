@@ -7,6 +7,7 @@ import { useI18n, type Locale } from '../../../contexts/I18nContext';
 import { useBrand } from '../../../contexts/BrandContext';
 import { getServiceSlug, Tour } from '../../../services/toursService';
 import { generateWhatsAppMessage } from '../../../utils/whatsapp';
+import { bilingualText } from '../../../lib/waBilingual';
 import { descriptionField, smallImage, useTours } from '../../../edt/useTours';
 import { playClickFx } from '../../../lib/soundEngine';
 
@@ -67,7 +68,7 @@ export const RankedTourCard: React.FC<{ tour: Tour; rank: number; locale: Locale
               <HiArrowRight className="h-5 w-5" />
             </Link>
             <a
-              href={generateWhatsAppMessage(phone, `${COPY.ask[locale]} ${tour.title}.`)}
+              href={generateWhatsAppMessage(phone, bilingualText(locale, COPY.ask, ` ${tour.title}.`))}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => playClickFx()}
