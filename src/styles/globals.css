@@ -3389,14 +3389,20 @@ h1, h2, h3, h4, h5, h6, .font-lobster {
 /* A postage stamp: perforated edge, a word and a small picture. */
 .stamp {
   place-items: center;
-  width: 6.2rem;
-  height: 7rem;
+  width: 6.56rem;  /* 8 × the 0.82rem hole spacing, so holes land on every edge */
+  height: 7.38rem; /* 9 × 0.82rem */
   padding: 0.45rem;
   background: var(--card);
-  -webkit-mask: radial-gradient(circle 0.32rem at 0.32rem 0.32rem, transparent 98%, #000) -0.32rem -0.32rem / 0.82rem 0.82rem;
-  mask: radial-gradient(circle 0.32rem at 0.32rem 0.32rem, transparent 98%, #000) -0.32rem -0.32rem / 0.82rem 0.82rem;
+  /* holes only along the edge: the solid content-box layer covers the middle */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box no-repeat,
+    radial-gradient(circle 0.32rem at 0.32rem 0.32rem, transparent 98%, #000) -0.32rem -0.32rem / 0.82rem 0.82rem;
+  mask:
+    linear-gradient(#000 0 0) content-box no-repeat,
+    radial-gradient(circle 0.32rem at 0.32rem 0.32rem, transparent 98%, #000) -0.32rem -0.32rem / 0.82rem 0.82rem;
   filter: drop-shadow(0 6px 10px rgb(43 29 23 / 0.25));
   transform: rotate(-6deg);
+  z-index: 3;
 }
 .stamp-inner {
   display: grid;
