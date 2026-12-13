@@ -2,7 +2,6 @@ import React from 'react';
 import TransferConfigAdminPanel from '../components/admin/TransferConfigAdminPanel';
 import VehicleAdminPanel from '../components/admin/VehicleAdminPanel';
 import MunicipioPriceAdminPanel from '../components/admin/MunicipioPriceAdminPanel';
-import GoogleMapsAdminPanel from '../components/admin/GoogleMapsAdminPanel';
 
 /**
  * Admin › Transport. The fleet first — each vehicle with its public page, in
@@ -16,7 +15,6 @@ const AdminTransport: React.FC = () => (
       <VehicleAdminPanel />
       <TransferConfigAdminPanel />
       <MunicipioPriceAdminPanel />
-      <GoogleMapsAdminPanel />
     </div>
   </div>
 );
